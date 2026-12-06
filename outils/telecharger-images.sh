@@ -6,8 +6,13 @@
 cd "$(dirname "$0")/../assets/fleurs" || exit 1
 while read -r id url; do
   [ -f "$id.jpg" ] && continue
-  if curl -fsSL -A "RaflesiaStudentApp/1.0 (projet etudiant BTS SIO)" -o "$id.jpg" "$url"; then echo "ok : $id"; else echo "echec : $id"; rm -f "$id.jpg"; fi
-  sleep 1.5
+  for essai in 1 2 3 4; do
+    code=$(curl -sSL -A "RaflesiaStudentApp/1.0 (projet etudiant BTS SIO)" -o "$id.jpg" -w "%{http_code}" "$url")
+    if [ "$code" = "200" ]; then echo "ok : $id"; break; fi
+    rm -f "$id.jpg"; echo "refus pour $id (essai $essai, code $code)"
+    [ "$essai" -lt 4 ] && sleep $((20 * essai))
+  done
+  sleep 4
 done <<'LISTE'
 rose https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Rosa_Precious_platinum.jpg/960px-Rosa_Precious_platinum.jpg
 tulipe https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Tulipa_cultivar_%28red%2C_close-up%29_2018.jpg/960px-Tulipa_cultivar_%28red%2C_close-up%29_2018.jpg

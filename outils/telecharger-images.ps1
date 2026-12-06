@@ -111,14 +111,21 @@ $ok = 0; $echecs = @()
 foreach ($id in $images.Keys) {
   $cible = Join-Path $dossier "$id.jpg"
   if (Test-Path $cible) { continue }
-  try {
-    Invoke-WebRequest -Uri $images[$id] -OutFile $cible -UserAgent 'RaflesiaStudentApp/1.0 (projet etudiant BTS SIO)' -UseBasicParsing
-    Write-Host "ok : $id"; $ok++
-  } catch {
-    Write-Host "echec : $id"; $echecs += $id
-    if (Test-Path $cible) { Remove-Item $cible }
+  $reussi = $false
+  # Jusqu'a 4 essais, avec une pause de plus en plus longue si Wikimedia refuse
+  for ($essai = 1; $essai -le 4 -and -not $reussi; $essai++) {
+    try {
+      Invoke-WebRequest -Uri $images[$id] -OutFile $cible -UserAgent 'RaflesiaStudentApp/1.0 (projet etudiant BTS SIO)' -UseBasicParsing
+      Write-Host "ok : $id"; $ok++; $reussi = $true
+    } catch {
+      if (Test-Path $cible) { Remove-Item $cible }
+      $attente = 20 * $essai
+      Write-Host "refus pour $id (essai $essai) : $($_.Exception.Message)"
+      if ($essai -lt 4) { Write-Host "  pause de $attente secondes..."; Start-Sleep -Seconds $attente }
+    }
   }
-  Start-Sleep -Milliseconds 1500
+  if (-not $reussi) { $echecs += $id }
+  Start-Sleep -Seconds 4
 }
 Write-Host "Termine : $ok photo(s) telechargee(s)."
 if ($echecs.Count -gt 0) { Write-Host "A relancer plus tard : $($echecs -join ', ')" }

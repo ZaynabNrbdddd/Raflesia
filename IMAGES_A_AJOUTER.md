@@ -4,7 +4,7 @@
 (Wikimedia Commons bloque les serveurs cloud). Tant qu'une photo manque, l'application affiche une
 illustration de remplacement : rien n'est cassé, mais le quiz est bien plus intéressant avec les vraies photos.
 
-## Méthode rapide : le script (environ 3 minutes)
+## Méthode rapide : le script (10 minutes environ)
 
 Depuis le dossier du projet, sur ton ordinateur :
 
