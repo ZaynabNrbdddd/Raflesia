@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Raflesia : apprendre à reconnaître les fleurs en jouant.">
+  <title>Raflesia | Exploration botanique</title>
+
+  <!-- Polices de secours (utilisées si Matcha Cih / Super Mindset sont absentes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== ÉCRAN 1 : ACCUEIL ===================== -->
+  <section id="ecran-accueil" class="ecran ecran--actif" aria-labelledby="titre-app">
+
+    <!-- Vague décorative du haut -->
+    <svg class="vague vague--haut" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,0 H1440 V62 C1350,98 1270,30 1180,52 C1090,74 1030,112 930,92 C830,72 790,24 690,40 C590,56 540,104 430,96 C320,88 280,36 180,44 C100,50 50,86 0,78 Z"/>
+      <path class="vague__ligne" d="M0,96 C60,104 110,70 190,64 C290,56 330,108 440,114 C550,120 600,74 700,60 C800,46 840,92 940,110 C1040,128 1100,92 1190,72 C1280,52 1360,112 1440,84" />
+    </svg>
+
+    <!-- Barre de statistiques du joueur -->
+    <header class="barre-stats" aria-label="Ma progression">
+      <div class="stat stat--niveau">
+        <span class="stat__icone" data-icone="pousse"></span>
+        <div class="stat__texte">
+          <span class="stat__label">Niveau</span>
+          <strong id="stat-niveau" class="stat__valeur">Graine</strong>
+          <div class="jauge" role="progressbar" aria-label="Progression vers le niveau suivant" aria-valuemin="0" aria-valuemax="100">
+            <div id="jauge-niveau" class="jauge__remplissage"></div>
+          </div>
+          <span id="stat-prochain" class="stat__detail"></span>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icone" data-icone="fleur"></span>
+        <div class="stat__texte">
+          <span class="stat__label">Fleurs maîtrisées</span>
+          <strong class="stat__valeur"><span id="stat-maitrisees">0</span><small> / <span id="stat-total">0</span></small></strong>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icone" data-icone="etoile"></span>
+        <div class="stat__texte">
+          <span class="stat__label">Points</span>
+          <strong id="stat-points" class="stat__valeur">0</strong>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="stat__icone" data-icone="eclair"></span>
+        <div class="stat__texte">
+          <span class="stat__label">Record Challenge</span>
+          <strong id="stat-record" class="stat__valeur">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <div class="accueil">
+      <div class="accueil__titre">
+        <span class="accueil__embleme" data-icone="rafflesia"></span>
+        <h1 id="titre-app">Raflesia</h1>
+        <p class="accueil__sous-titre">Exploration botanique</p>
+        <p class="accueil__intro">
+          Observe, compare, retiens. Chaque bonne réponse fait pousser ta collection,
+          de la simple graine jusqu'au titre d'Explorateur de la Rafflesia.
+        </p>
+      </div>
+
+      <!-- Grille des 5 modes : chaque carte porte son mode dans data-mode -->
+      <nav class="grille-modes" aria-label="Modes de jeu">
+        <button class="carte-mode carte-feston" data-mode="observation">
+          <span class="carte-mode__icone" data-icone="oeil"></span>
+          <span class="carte-mode__nom">Observation</span>
+          <span class="carte-mode__desc">Une photo, quatre noms. Lequel est le bon ?</span>
+        </button>
+        <button class="carte-mode carte-feston" data-mode="recherche">
+          <span class="carte-mode__icone" data-icone="loupe"></span>
+          <span class="carte-mode__nom">Recherche</span>
+          <span class="carte-mode__desc">Un nom, quatre photos. Retrouve la fleur.</span>
+        </button>
+        <button class="carte-mode carte-feston" data-mode="revision">
+          <span class="carte-mode__icone" data-icone="boucle"></span>
+          <span class="carte-mode__nom">Révision</span>
+          <span class="carte-mode__desc">Uniquement les fleurs sur lesquelles tu t'es trompée.</span>
+          <span id="badge-revision" class="carte-mode__badge" hidden>0</span>
+        </button>
+        <button class="carte-mode carte-feston" data-mode="challenge">
+          <span class="carte-mode__icone" data-icone="eclair"></span>
+          <span class="carte-mode__nom">Challenge</span>
+          <span class="carte-mode__desc">Une seule erreur et c'est fini. Jusqu'où iras-tu ?</span>
+        </button>
+        <button class="carte-mode carte-feston" data-mode="encyclopedie">
+          <span class="carte-mode__icone" data-icone="livre"></span>
+          <span class="carte-mode__nom">Encyclopédie</span>
+          <span class="carte-mode__desc">Toutes les fleurs découvertes, avec leurs fiches.</span>
+        </button>
+      </nav>
+
+      <footer class="accueil__pied">
+        <button class="lien-discret" data-aller="credits">
+          <span data-icone="appareil"></span> Crédits des images
+        </button>
+        <button id="btn-reinitialiser" class="lien-discret lien-discret--danger">
+          <span data-icone="corbeille"></span> Réinitialiser ma progression
+        </button>
+      </footer>
+    </div>
+
+    <!-- Vague décorative du bas -->
+    <svg class="vague vague--bas" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,120 H1440 V48 C1380,30 1320,72 1230,70 C1120,68 1080,18 970,22 C860,26 820,84 710,86 C600,88 570,34 460,30 C350,26 300,78 200,80 C110,82 60,46 0,52 Z"/>
+      <path class="vague__ligne" d="M0,30 C70,24 120,62 210,62 C310,62 350,8 460,10 C570,12 610,66 710,68 C810,70 850,6 970,4 C1090,2 1130,52 1230,52 C1320,52 1380,14 1440,22" />
+    </svg>
+  </section>
+
+  <!-- ===================== ÉCRAN 2 : JEU ===================== -->
+  <section id="ecran-jeu" class="ecran" aria-live="polite">
+    <header class="jeu__entete">
+      <button id="btn-quitter" class="bouton-icone" aria-label="Quitter la partie">
+        <span data-icone="fermer"></span>
+      </button>
+      <div class="jeu__mode">
+        <span id="jeu-mode-nom" class="jeu__mode-nom">Observation</span>
+        <span id="jeu-compteur" class="jeu__compteur">Question 1 / 10</span>
+      </div>
+      <div id="jeu-vies" class="jeu__vies" aria-label="Vies restantes"></div>
+      <div class="jeu__score">
+        <span data-icone="etoile"></span>
+        <strong id="jeu-points">0</strong>
+      </div>
+    </header>
+
+    <div class="jeu__progression"><div id="jeu-barre" class="jeu__progression-barre"></div></div>
+
+    <main class="jeu__zone">
+      <div id="jeu-question" class="jeu__question carte-feston"></div>
+      <div id="jeu-reponses" class="jeu__reponses"></div>
+
+      <!-- Panneau de retour affiché après chaque réponse -->
+      <div id="jeu-retour" class="retour" hidden>
+        <div class="retour__entete">
+          <span id="retour-icone" class="retour__icone"></span>
+          <div>
+            <strong id="retour-titre" class="retour__titre"></strong>
+            <span id="retour-detail" class="retour__detail"></span>
+          </div>
+        </div>
+        <p id="retour-anecdote" class="retour__anecdote"></p>
+        <button id="btn-suivant" class="bouton bouton--principal">Continuer <span data-icone="fleche"></span></button>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================== ÉCRAN 3 : RÉSULTATS ===================== -->
+  <section id="ecran-resultats" class="ecran">
+    <div class="resultats carte-feston">
+      <span id="resultats-icone" class="resultats__icone"></span>
+      <h2 id="resultats-titre">Partie terminée</h2>
+      <p id="resultats-sous-titre" class="resultats__sous-titre"></p>
+
+      <div class="resultats__score">
+        <span id="resultats-score" class="resultats__score-valeur">0</span>
+        <span id="resultats-score-label" class="resultats__score-label">/ 10</span>
+      </div>
+
+      <ul class="resultats__chiffres">
+        <li><span data-icone="valide"></span><strong id="resultats-bonnes">0</strong> bonnes réponses</li>
+        <li><span data-icone="invalide"></span><strong id="resultats-mauvaises">0</strong> erreurs</li>
+        <li><span data-icone="etoile"></span><strong id="resultats-points">+0</strong> points</li>
+      </ul>
+
+      <div id="resultats-messages" class="resultats__messages"></div>
+
+      <div id="resultats-erreurs" class="resultats__erreurs" hidden>
+        <h3>À revoir</h3>
+        <ul id="resultats-liste-erreurs"></ul>
+      </div>
+
+      <div class="resultats__actions">
+        <button id="btn-rejouer" class="bouton bouton--principal"><span data-icone="boucle"></span> Rejouer</button>
+        <button class="bouton bouton--secondaire" data-aller="accueil"><span data-icone="maison"></span> Accueil</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ÉCRAN 4 : ENCYCLOPÉDIE ===================== -->
+  <section id="ecran-encyclopedie" class="ecran">
+    <header class="page__entete">
+      <button class="bouton-icone" data-aller="accueil" aria-label="Retour à l'accueil">
+        <span data-icone="retour"></span>
+      </button>
+      <div>
+        <h2>Encyclopédie</h2>
+        <p class="page__sous-titre"><strong id="encyclo-decouvertes">0</strong> fleurs découvertes sur <span id="encyclo-total">0</span></p>
+      </div>
+    </header>
+
+    <div class="filtres">
+      <label class="champ champ--recherche">
+        <span data-icone="loupe"></span>
+        <input id="filtre-recherche" type="search" placeholder="Rechercher une fleur..." autocomplete="off">
+      </label>
+      <label class="champ">
+        <span class="champ__label">Famille</span>
+        <select id="filtre-famille"><option value="">Toutes</option></select>
+      </label>
+      <label class="champ">
+        <span class="champ__label">Saison</span>
+        <select id="filtre-saison"><option value="">Toutes</option></select>
+      </label>
+      <label class="case">
+        <input id="filtre-decouvertes" type="checkbox">
+        <span>Seulement les découvertes</span>
+      </label>
+    </div>
+
+    <p id="encyclo-vide" class="message-vide" hidden>Aucune fleur ne correspond à ta recherche.</p>
+    <div id="grille-fleurs" class="grille-fleurs"></div>
+  </section>
+
+  <!-- ===================== ÉCRAN 5 : CRÉDITS ===================== -->
+  <section id="ecran-credits" class="ecran">
+    <header class="page__entete">
+      <button class="bouton-icone" data-aller="accueil" aria-label="Retour à l'accueil">
+        <span data-icone="retour"></span>
+      </button>
+      <div>
+        <h2>Crédits</h2>
+        <p class="page__sous-titre">Photographies issues de Wikimedia Commons, sous licences libres.</p>
+      </div>
+    </header>
+    <div class="credits carte-feston">
+      <p>
+        Merci aux photographes qui partagent leur travail sous licence libre.
+        Chaque image est utilisée selon les conditions de sa licence ; le lien
+        mène vers la page d'origine où figurent tous les détails.
+      </p>
+      <table class="credits__table">
+        <thead><tr><th>Fleur</th><th>Auteur</th><th>Licence</th><th>Source</th></tr></thead>
+        <tbody id="liste-credits"></tbody>
+      </table>
+      <p class="credits__note">
+        Polices : Matcha Cih et Super Mindset. Icônes et illustrations : dessinées en SVG pour Raflesia.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== MODALE (fiche fleur et confirmation) ===================== -->
+  <dialog id="modale" class="modale">
+    <div id="modale-contenu" class="modale__contenu carte-feston"></div>
+  </dialog>
+
+  <!-- Message affiché si le chargement des données échoue -->
+  <div id="erreur-chargement" class="erreur-chargement" hidden>
+    <strong>Impossible de charger les fleurs.</strong>
+    <p>Ouvre le projet avec un serveur local (Live Server dans VS Code) : le navigateur bloque la lecture de data/fleurs.json en ouvrant directement le fichier.</p>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2420 @@
+{
+  "fleurs": [
+    {
+      "id": "rose",
+      "nom": "Rose",
+      "nomLatin": "Rosa x hybrida",
+      "famille": "Rosacées",
+      "couleurs": [
+        "rouge",
+        "rose",
+        "blanc",
+        "jaune"
+      ],
+      "origine": "Asie, Europe, cultivée partout",
+      "saison": [
+        "Printemps",
+        "Été",
+        "Automne"
+      ],
+      "description": "Arbuste épineux aux fleurs doubles et parfumées, la rose est cultivée depuis des millénaires. Il en existe des dizaines de milliers de variétés horticoles.",
+      "anecdote": "Les épines de la rose sont en réalité des aiguillons : ils se détachent de la tige, contrairement aux vraies épines.",
+      "difficulte": 1,
+      "image": "assets/fleurs/rose.jpg",
+      "credit": {
+        "auteur": "Bernard Spragg, Christchurch, New Zealand",
+        "licence": "CC0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Rosa_Precious_platinum.jpg"
+      }
+    },
+    {
+      "id": "tulipe",
+      "nom": "Tulipe",
+      "nomLatin": "Tulipa gesneriana",
+      "famille": "Liliacées",
+      "couleurs": [
+        "rouge",
+        "jaune",
+        "rose",
+        "violet",
+        "blanc"
+      ],
+      "origine": "Asie centrale, Turquie",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Plante à bulbe aux fleurs en forme de coupe, la tulipe annonce le printemps dans les jardins. Ses six tépales se referment souvent le soir.",
+      "anecdote": "Au XVIIe siècle, aux Pays-Bas, un seul bulbe de tulipe rare pouvait valoir le prix d'une maison : c'est la tulipomanie.",
+      "difficulte": 1,
+      "image": "assets/fleurs/tulipe.jpg",
+      "credit": {
+        "auteur": "Martin Ehrensberger",
+        "licence": "CC0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Tulipa_cultivar_(red,_close-up)_2018.jpg"
+      }
+    },
+    {
+      "id": "tournesol",
+      "nom": "Tournesol",
+      "nomLatin": "Helianthus annuus",
+      "famille": "Astéracées",
+      "couleurs": [
+        "jaune",
+        "brun"
+      ],
+      "origine": "Amérique du Nord",
+      "saison": [
+        "Été"
+      ],
+      "description": "Grande plante annuelle pouvant dépasser deux mètres, cultivée pour ses graines riches en huile. Son capitule réunit des centaines de petites fleurs.",
+      "anecdote": "Les graines du capitule s'organisent en spirales qui suivent la suite de Fibonacci.",
+      "difficulte": 1,
+      "image": "assets/fleurs/tournesol.jpg",
+      "credit": {
+        "auteur": "böhringer friedrich",
+        "licence": "CC BY-SA 2.5",
+        "lien": "https://commons.wikimedia.org/wiki/File:Sonnenblume_Helianthus_1.JPG"
+      }
+    },
+    {
+      "id": "coquelicot",
+      "nom": "Coquelicot",
+      "nomLatin": "Papaver rhoeas",
+      "famille": "Papavéracées",
+      "couleurs": [
+        "rouge",
+        "noir"
+      ],
+      "origine": "Europe, Afrique du Nord, Asie",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Fleur sauvage des champs et des bords de route, aux pétales fins comme du papier froissé. Elle ne dure souvent qu'une seule journée.",
+      "anecdote": "Ses graines peuvent rester en dormance dans le sol pendant des dizaines d'années avant de germer.",
+      "difficulte": 1,
+      "image": "assets/fleurs/coquelicot.jpg",
+      "credit": {
+        "auteur": "Jörg Hempel",
+        "licence": "CC BY-SA 2.5",
+        "lien": "https://commons.wikimedia.org/wiki/File:Papaver_rhoeas_LC0050.jpg"
+      }
+    },
+    {
+      "id": "lavande",
+      "nom": "Lavande vraie",
+      "nomLatin": "Lavandula angustifolia",
+      "famille": "Lamiacées",
+      "couleurs": [
+        "violet",
+        "bleu"
+      ],
+      "origine": "Bassin méditerranéen",
+      "saison": [
+        "Été"
+      ],
+      "description": "Sous-arbrisseau aromatique aux épis violets, emblème des paysages de Provence. Ses fleurs sont distillées pour obtenir une huile essentielle.",
+      "anecdote": "Son nom vient du latin lavare, laver : les Romains parfumaient leurs bains avec ses fleurs.",
+      "difficulte": 1,
+      "image": "assets/fleurs/lavande.jpg",
+      "credit": {
+        "auteur": "Norbert Nagel",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Lavandula_angustifolia_-_lavender_-_Lavendel_-_01.jpg"
+      }
+    },
+    {
+      "id": "marguerite",
+      "nom": "Marguerite",
+      "nomLatin": "Leucanthemum vulgare",
+      "famille": "Astéracées",
+      "couleurs": [
+        "blanc",
+        "jaune"
+      ],
+      "origine": "Europe, Asie tempérée",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Fleur des prairies au cœur jaune entouré de rayons blancs. Ce que l'on prend pour une fleur est en fait un capitule de nombreuses fleurettes.",
+      "anecdote": "C'est la fleur du jeu « je t'aime, un peu, beaucoup... » que l'on effeuille pétale par pétale.",
+      "difficulte": 1,
+      "image": "assets/fleurs/marguerite.jpg",
+      "credit": {
+        "auteur": "Derek Ramsey (Ram-Man), Chanticleer Garden",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Leucanthemum_vulgare_%27Filigran%27_Flower_2200px.jpg"
+      }
+    },
+    {
+      "id": "orchidee-papillon",
+      "nom": "Orchidée papillon",
+      "nomLatin": "Phalaenopsis sp.",
+      "famille": "Orchidacées",
+      "couleurs": [
+        "blanc",
+        "rose",
+        "violet"
+      ],
+      "origine": "Asie du Sud-Est",
+      "saison": [
+        "Hiver",
+        "Printemps"
+      ],
+      "description": "Orchidée épiphyte aux larges fleurs plates rappelant des ailes de papillon. C'est l'orchidée d'intérieur la plus vendue au monde.",
+      "anecdote": "Dans la nature, elle pousse accrochée aux arbres et puise l'humidité de l'air grâce à ses racines argentées.",
+      "difficulte": 1,
+      "image": "assets/fleurs/orchidee-papillon.jpg",
+      "credit": {
+        "auteur": "Uoaei1",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Phalaenopsis_Cultivar_White_01.jpg"
+      }
+    },
+    {
+      "id": "lotus",
+      "nom": "Lotus sacré",
+      "nomLatin": "Nelumbo nucifera",
+      "famille": "Nélumbonacées",
+      "couleurs": [
+        "rose",
+        "blanc"
+      ],
+      "origine": "Asie du Sud et de l'Est",
+      "saison": [
+        "Été"
+      ],
+      "description": "Plante aquatique aux grandes fleurs dressées au-dessus de l'eau, sur des tiges robustes. Elle est sacrée dans l'hindouisme et le bouddhisme.",
+      "anecdote": "Ses feuilles sont autonettoyantes : l'eau y perle et emporte la poussière, c'est « l'effet lotus ».",
+      "difficulte": 2,
+      "image": "assets/fleurs/lotus.jpg",
+      "credit": {
+        "auteur": "Subhrajyoti07",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Nelumbo_nucifera,_also_known_as_Indian_lotus_in_full_bloom_(Image_2_of_6).jpg"
+      }
+    },
+    {
+      "id": "rafflesia",
+      "nom": "Rafflesia",
+      "nomLatin": "Rafflesia arnoldii",
+      "famille": "Rafflésiacées",
+      "couleurs": [
+        "rouge",
+        "blanc"
+      ],
+      "origine": "Sumatra et Bornéo",
+      "saison": [
+        "Hiver",
+        "Printemps",
+        "Été",
+        "Automne"
+      ],
+      "description": "La plus grande fleur du monde, qui peut atteindre un mètre de diamètre et peser une dizaine de kilos. Elle n'a ni tige, ni feuilles, ni racines.",
+      "anecdote": "Parasite d'une liane, elle dégage une odeur de viande en décomposition pour attirer les mouches qui la pollinisent.",
+      "difficulte": 3,
+      "image": "assets/fleurs/rafflesia.jpg",
+      "credit": {
+        "auteur": "Maizal Chaniago",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Rafflesia_Arnoldii_Batang_Palupuah_Indonesia.jpg"
+      }
+    },
+    {
+      "id": "edelweiss",
+      "nom": "Edelweiss",
+      "nomLatin": "Leontopodium nivale",
+      "famille": "Astéracées",
+      "couleurs": [
+        "blanc",
+        "argenté"
+      ],
+      "origine": "Alpes, montagnes d'Europe",
+      "saison": [
+        "Été"
+      ],
+      "description": "Petite plante de haute montagne couverte d'un duvet laineux qui la protège du froid et des UV. Ses « pétales » sont des bractées feutrées.",
+      "anecdote": "Longtemps cueillie par les alpinistes comme preuve de bravoure, elle est aujourd'hui protégée dans plusieurs pays.",
+      "difficulte": 2,
+      "image": "assets/fleurs/edelweiss.jpg",
+      "credit": {
+        "auteur": "Daniel Schwen",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:CH_Leontopodium_alpinum_2.jpg"
+      }
+    },
+    {
+      "id": "protea",
+      "nom": "Protéa royale",
+      "nomLatin": "Protea cynaroides",
+      "famille": "Protéacées",
+      "couleurs": [
+        "rose",
+        "crème"
+      ],
+      "origine": "Afrique du Sud",
+      "saison": [
+        "Hiver",
+        "Printemps"
+      ],
+      "description": "Arbuste aux énormes capitules en forme de coupe, entourés de bractées roses et rigides. C'est la fleur nationale d'Afrique du Sud.",
+      "anecdote": "Son nom vient de Protée, dieu grec capable de changer de forme, en écho à la diversité du genre.",
+      "difficulte": 2,
+      "image": "assets/fleurs/protea.jpg",
+      "credit": {
+        "auteur": "H. Zell",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Protea_cynaroides_-_Wilhelma.jpg"
+      }
+    },
+    {
+      "id": "strelitzia",
+      "nom": "Oiseau de paradis",
+      "nomLatin": "Strelitzia reginae",
+      "famille": "Strelitziacées",
+      "couleurs": [
+        "orange",
+        "bleu"
+      ],
+      "origine": "Afrique du Sud",
+      "saison": [
+        "Hiver",
+        "Printemps"
+      ],
+      "description": "Plante vivace dont la fleur évoque la tête d'un oiseau coiffé d'une crête orange et bleue. Elle est très prisée en bouquet.",
+      "anecdote": "Les oiseaux souimangas se posent sur sa « tête » : leur poids ouvre la fleur et les couvre de pollen.",
+      "difficulte": 2,
+      "image": "assets/fleurs/strelitzia.jpg",
+      "credit": {
+        "auteur": "Roger Culos",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Strelitzia_reginae_MHNT.BOT.2009.13.52.jpg"
+      }
+    },
+    {
+      "id": "hibiscus",
+      "nom": "Hibiscus de Chine",
+      "nomLatin": "Hibiscus rosa-sinensis",
+      "famille": "Malvacées",
+      "couleurs": [
+        "rouge",
+        "rose",
+        "jaune",
+        "orange"
+      ],
+      "origine": "Asie tropicale",
+      "saison": [
+        "Été",
+        "Automne"
+      ],
+      "description": "Arbuste tropical aux grandes fleurs en entonnoir d'où sort une longue colonne de pistil et d'étamines. Chaque fleur ne vit qu'un ou deux jours.",
+      "anecdote": "C'est la fleur emblème de la Malaisie, où on l'appelle bunga raya.",
+      "difficulte": 1,
+      "image": "assets/fleurs/hibiscus.jpg",
+      "credit": {
+        "auteur": "Vengolis",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Hibiscus_rosa-sinensis_22.jpg"
+      }
+    },
+    {
+      "id": "pivoine",
+      "nom": "Pivoine de Chine",
+      "nomLatin": "Paeonia lactiflora",
+      "famille": "Pæoniacées",
+      "couleurs": [
+        "rose",
+        "blanc",
+        "rouge"
+      ],
+      "origine": "Chine, Sibérie",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Plante vivace aux fleurs volumineuses, souvent doubles et très parfumées. Un pied peut vivre plus de cinquante ans au même endroit.",
+      "anecdote": "En Chine, on la surnomme la « reine des fleurs » ; elle symbolise la richesse et l'honneur.",
+      "difficulte": 1,
+      "image": "assets/fleurs/pivoine.jpg",
+      "credit": {
+        "auteur": "William Crochot (Medium69)",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Paeonia_lactiflora_%27Jacques_Doriat%27_(Pivoine_de_Chine)_-_113.jpg"
+      }
+    },
+    {
+      "id": "iris",
+      "nom": "Iris des jardins",
+      "nomLatin": "Iris germanica",
+      "famille": "Iridacées",
+      "couleurs": [
+        "violet",
+        "bleu",
+        "jaune",
+        "blanc"
+      ],
+      "origine": "Europe du Sud",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Plante à rhizome aux fleurs composées de trois pétales dressés et trois sépales retombants ornés d'une « barbe ». Ses feuilles ressemblent à des lames.",
+      "anecdote": "La fleur de lys des rois de France serait en réalité un iris stylisé.",
+      "difficulte": 1,
+      "image": "assets/fleurs/iris.jpg",
+      "credit": {
+        "auteur": "Derek Ramsey (Ram-Man)",
+        "licence": "GFDL 1.2",
+        "lien": "https://commons.wikimedia.org/wiki/File:Iris_%C3%97_germanica_%27Before_the_Storm%27_Flower.jpg"
+      }
+    },
+    {
+      "id": "magnolia",
+      "nom": "Magnolia à grandes fleurs",
+      "nomLatin": "Magnolia grandiflora",
+      "famille": "Magnoliacées",
+      "couleurs": [
+        "blanc",
+        "crème"
+      ],
+      "origine": "Sud-est des États-Unis",
+      "saison": [
+        "Été"
+      ],
+      "description": "Arbre au feuillage persistant et brillant, portant d'immenses fleurs blanches au parfum citronné. Elles peuvent atteindre 30 cm de diamètre.",
+      "anecdote": "Les magnolias sont apparus avant les abeilles : ils étaient pollinisés par des coléoptères, il y a près de 100 millions d'années.",
+      "difficulte": 2,
+      "image": "assets/fleurs/magnolia.jpg",
+      "credit": {
+        "auteur": "Ianaré Sévi",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Magnolia_grandiflora_-_flower_1.jpg"
+      }
+    },
+    {
+      "id": "cerisier-japon",
+      "nom": "Cerisier du Japon",
+      "nomLatin": "Prunus serrulata",
+      "famille": "Rosacées",
+      "couleurs": [
+        "rose",
+        "blanc"
+      ],
+      "origine": "Japon, Chine, Corée",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Arbre ornemental couvert au printemps de fleurs roses éphémères. Il ne produit pas de cerises comestibles.",
+      "anecdote": "Au Japon, le hanami est la tradition de pique-niquer sous les cerisiers en fleurs pour contempler leur beauté passagère.",
+      "difficulte": 1,
+      "image": "assets/fleurs/cerisier-japon.jpg",
+      "credit": {
+        "auteur": "Myrabella",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Cerisier_du_Japon_Prunus_serrulata.jpg"
+      }
+    },
+    {
+      "id": "jacinthe",
+      "nom": "Jacinthe",
+      "nomLatin": "Hyacinthus orientalis",
+      "famille": "Asparagacées",
+      "couleurs": [
+        "bleu",
+        "rose",
+        "blanc",
+        "violet"
+      ],
+      "origine": "Turquie, Proche-Orient",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Plante à bulbe portant un épi dense de petites fleurs étoilées et très parfumées. Elle se cultive aussi en carafe, à l'intérieur.",
+      "anecdote": "Dans la mythologie grecque, elle serait née du sang de Hyacinthe, jeune homme aimé d'Apollon.",
+      "difficulte": 1,
+      "image": "assets/fleurs/jacinthe.jpg",
+      "credit": {
+        "auteur": "Derek Ramsey (Ram-Man)",
+        "licence": "GFDL 1.2",
+        "lien": "https://commons.wikimedia.org/wiki/File:Garden_Hyacinth_Hyacinthus_orientalis_%27Purple_Voice%27_Flower_1644px.JPG"
+      }
+    },
+    {
+      "id": "passiflore",
+      "nom": "Passiflore bleue",
+      "nomLatin": "Passiflora caerulea",
+      "famille": "Passifloracées",
+      "couleurs": [
+        "blanc",
+        "bleu",
+        "violet"
+      ],
+      "origine": "Brésil, Argentine",
+      "saison": [
+        "Été",
+        "Automne"
+      ],
+      "description": "Liane grimpante aux fleurs spectaculaires ornées d'une couronne de filaments colorés. Elle produit des fruits orange.",
+      "anecdote": "Les missionnaires espagnols y voyaient les symboles de la Passion du Christ, d'où son nom de « fleur de la Passion ».",
+      "difficulte": 2,
+      "image": "assets/fleurs/passiflore.jpg",
+      "credit": {
+        "auteur": "Petar Milošević",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Passiflora_caerulea_(makro_close-up).jpg"
+      }
+    },
+    {
+      "id": "arum-titan",
+      "nom": "Arum titan",
+      "nomLatin": "Amorphophallus titanum",
+      "famille": "Aracées",
+      "couleurs": [
+        "pourpre",
+        "vert",
+        "jaune"
+      ],
+      "origine": "Sumatra",
+      "saison": [
+        "Été"
+      ],
+      "description": "Plante géante dont l'inflorescence peut atteindre trois mètres de haut, la plus grande non ramifiée du monde. Elle ne fleurit que tous les quelques années.",
+      "anecdote": "Surnommée « fleur cadavre », elle chauffe son spadice pour mieux diffuser son odeur de chair en décomposition.",
+      "difficulte": 3,
+      "image": "assets/fleurs/arum-titan.jpg",
+      "credit": {
+        "auteur": "Rhododendrites",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Corpse_flower_(71306)a.jpg"
+      }
+    },
+    {
+      "id": "muguet",
+      "nom": "Muguet",
+      "nomLatin": "Convallaria majalis",
+      "famille": "Asparagacées",
+      "couleurs": [
+        "blanc"
+      ],
+      "origine": "Europe, Asie",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Petite plante des sous-bois aux clochettes blanches et parfumées. Toutes ses parties sont toxiques.",
+      "anecdote": "En France, on offre un brin de muguet le 1er mai pour porter bonheur, une tradition attribuée à Charles IX.",
+      "difficulte": 1,
+      "image": "assets/fleurs/muguet.jpg",
+      "credit": {
+        "auteur": "Agnes Monkelbaan",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Lelietje-van-dalen_of_meiklokje_(Convallaria_majalis)._14-05-2021_(actm.)_01.jpg"
+      }
+    },
+    {
+      "id": "jonquille",
+      "nom": "Jonquille",
+      "nomLatin": "Narcissus pseudonarcissus",
+      "famille": "Amaryllidacées",
+      "couleurs": [
+        "jaune"
+      ],
+      "origine": "Europe de l'Ouest",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Narcisse sauvage aux fleurs jaunes dotées d'une longue trompette centrale. Elle forme de grands tapis dans les prés au début du printemps.",
+      "anecdote": "C'est l'emblème du Pays de Galles, que l'on porte le jour de la Saint-David.",
+      "difficulte": 1,
+      "image": "assets/fleurs/jonquille.jpg",
+      "credit": {
+        "auteur": "Dominicus Johannes Bergsma",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Trompetnarcis-trumpet-narcissus_16-03-2025_(d.j.b.).jpg_02.jpg"
+      }
+    },
+    {
+      "id": "perce-neige",
+      "nom": "Perce-neige",
+      "nomLatin": "Galanthus nivalis",
+      "famille": "Amaryllidacées",
+      "couleurs": [
+        "blanc",
+        "vert"
+      ],
+      "origine": "Europe",
+      "saison": [
+        "Hiver"
+      ],
+      "description": "Petite plante à bulbe dont les clochettes blanches pendantes apparaissent dès la fin de l'hiver. Ses pétales intérieurs portent une tache verte.",
+      "anecdote": "Elle contient de la galantamine, une molécule utilisée dans un traitement de la maladie d'Alzheimer.",
+      "difficulte": 1,
+      "image": "assets/fleurs/perce-neige.jpg",
+      "credit": {
+        "auteur": "Dominicus Johannes Bergsma",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Galanthus_Nivalis,_sneeuwklokje._12-02-2024._(d.j.b.).jpg"
+      }
+    },
+    {
+      "id": "crocus",
+      "nom": "Crocus printanier",
+      "nomLatin": "Crocus vernus",
+      "famille": "Iridacées",
+      "couleurs": [
+        "violet",
+        "blanc"
+      ],
+      "origine": "Montagnes d'Europe",
+      "saison": [
+        "Hiver",
+        "Printemps"
+      ],
+      "description": "Petite plante à bulbe dont les fleurs en coupe percent parfois la neige. Elles s'ouvrent au soleil et se ferment par temps couvert.",
+      "anecdote": "Son cousin, le crocus à safran, fournit l'épice la plus chère du monde avec ses stigmates.",
+      "difficulte": 2,
+      "image": "assets/fleurs/crocus.jpg",
+      "credit": {
+        "auteur": "Flocci Nivis",
+        "licence": "CC BY 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:20230312_Crocus_vernus_02.jpg"
+      }
+    },
+    {
+      "id": "bleuet",
+      "nom": "Bleuet",
+      "nomLatin": "Centaurea cyanus",
+      "famille": "Astéracées",
+      "couleurs": [
+        "bleu"
+      ],
+      "origine": "Europe, Proche-Orient",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Fleur sauvage des champs de céréales, d'un bleu intense. Devenue rare à cause des herbicides, elle revient dans les jachères fleuries.",
+      "anecdote": "En France, le bleuet est le symbole du souvenir des soldats de la Première Guerre mondiale.",
+      "difficulte": 1,
+      "image": "assets/fleurs/bleuet.jpg",
+      "credit": {
+        "auteur": "Subhrajyoti07",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Centaurea_cyanus_or_Cornflower_in_the_gardens_of_Darjeeling_Tourist_Lodge.jpg"
+      }
+    },
+    {
+      "id": "pissenlit",
+      "nom": "Pissenlit",
+      "nomLatin": "Taraxacum officinale",
+      "famille": "Astéracées",
+      "couleurs": [
+        "jaune"
+      ],
+      "origine": "Europe, Asie",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Plante très commune aux capitules jaunes qui se transforment en boules de graines duveteuses. Ses feuilles se mangent en salade.",
+      "anecdote": "Chaque graine s'envole grâce à un minuscule parachute qui peut l'emporter à des kilomètres.",
+      "difficulte": 1,
+      "image": "assets/fleurs/pissenlit.jpg",
+      "credit": {
+        "auteur": "Dominicus Johannes Bergsma",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Paardenbloem_(Taraxacum_officinale)_06.JPG"
+      }
+    },
+    {
+      "id": "paquerette",
+      "nom": "Pâquerette",
+      "nomLatin": "Bellis perennis",
+      "famille": "Astéracées",
+      "couleurs": [
+        "blanc",
+        "rose",
+        "jaune"
+      ],
+      "origine": "Europe",
+      "saison": [
+        "Printemps",
+        "Été",
+        "Automne",
+        "Hiver"
+      ],
+      "description": "Toute petite fleur des pelouses, au cœur jaune et aux rayons blancs souvent teintés de rose. Elle fleurit presque toute l'année.",
+      "anecdote": "Ses capitules se referment la nuit et par temps de pluie, puis se rouvrent avec le soleil.",
+      "difficulte": 1,
+      "image": "assets/fleurs/paquerette.jpg",
+      "credit": {
+        "auteur": "Friedrich Haag",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Five_daisies_(Bellis_perennis).jpg"
+      }
+    },
+    {
+      "id": "violette",
+      "nom": "Violette odorante",
+      "nomLatin": "Viola odorata",
+      "famille": "Violacées",
+      "couleurs": [
+        "violet",
+        "blanc"
+      ],
+      "origine": "Europe, Afrique du Nord",
+      "saison": [
+        "Hiver",
+        "Printemps"
+      ],
+      "description": "Petite plante des haies et des lisières aux fleurs violettes très parfumées. Elle se répand par des stolons rampants.",
+      "anecdote": "Son parfum contient de l'ionone, qui « endort » temporairement l'odorat : on cesse de la sentir après quelques secondes.",
+      "difficulte": 2,
+      "image": "assets/fleurs/violette.jpg",
+      "credit": {
+        "auteur": "Uoaei1",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Viola_odorata_20210226.jpg"
+      }
+    },
+    {
+      "id": "pensee",
+      "nom": "Pensée",
+      "nomLatin": "Viola x wittrockiana",
+      "famille": "Violacées",
+      "couleurs": [
+        "violet",
+        "jaune",
+        "blanc",
+        "bleu"
+      ],
+      "origine": "Hybride horticole européen",
+      "saison": [
+        "Hiver",
+        "Printemps"
+      ],
+      "description": "Fleur de jardin aux larges pétales veloutés, souvent marquée d'un motif sombre en forme de visage. Elle résiste bien au froid.",
+      "anecdote": "Son nom vient du français « pensée » : on l'offrait pour dire « je pense à vous ».",
+      "difficulte": 1,
+      "image": "assets/fleurs/pensee.jpg",
+      "credit": {
+        "auteur": "MrPanyGoff",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Viola_x_wittrockiana_(Pansy).jpg"
+      }
+    },
+    {
+      "id": "primevere",
+      "nom": "Primevère commune",
+      "nomLatin": "Primula vulgaris",
+      "famille": "Primulacées",
+      "couleurs": [
+        "jaune pâle"
+      ],
+      "origine": "Europe",
+      "saison": [
+        "Hiver",
+        "Printemps"
+      ],
+      "description": "Petite plante des sous-bois et talus aux fleurs jaune pâle, parmi les premières du printemps. Son nom signifie « premier printemps ».",
+      "anecdote": "Elle possède deux types de fleurs, à style long ou court, un système qui favorise la pollinisation croisée.",
+      "difficulte": 1,
+      "image": "assets/fleurs/primevere.jpg",
+      "credit": {
+        "auteur": "William Crochot (Medium69)",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Primula_vulgaris_%27rubra%27_(Primev%C3%A8re_rouge)_-_15.jpg"
+      }
+    },
+    {
+      "id": "myosotis",
+      "nom": "Myosotis",
+      "nomLatin": "Myosotis sylvatica",
+      "famille": "Boraginacées",
+      "couleurs": [
+        "bleu",
+        "jaune"
+      ],
+      "origine": "Europe",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Petite plante aux minuscules fleurs bleu ciel à cœur jaune, formant des nuages délicats. Elle se ressème facilement.",
+      "anecdote": "Son nom anglais forget-me-not et allemand Vergissmeinnicht signifient tous deux « ne m'oubliez pas ».",
+      "difficulte": 1,
+      "image": "assets/fleurs/myosotis.jpg",
+      "credit": {
+        "auteur": "T. Kebert",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Myosotis_sylvatica_TK_2021-05-21_8.jpg"
+      }
+    },
+    {
+      "id": "lilas",
+      "nom": "Lilas commun",
+      "nomLatin": "Syringa vulgaris",
+      "famille": "Oléacées",
+      "couleurs": [
+        "mauve",
+        "blanc",
+        "violet"
+      ],
+      "origine": "Balkans",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Arbuste aux grappes de petites fleurs très parfumées, présent dans de nombreux jardins anciens. Il drageonne et forme vite des massifs.",
+      "anecdote": "La couleur « lilas » a pris le nom de la fleur, elle-même venu du persan lilak, bleuâtre.",
+      "difficulte": 1,
+      "image": "assets/fleurs/lilas.jpg",
+      "credit": {
+        "auteur": "Derek Ramsey (Ram-Man)",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Common_Lilac_Syringa_vulgaris_%27Marechal_Foch%27_Flower.JPG"
+      }
+    },
+    {
+      "id": "glycine",
+      "nom": "Glycine de Chine",
+      "nomLatin": "Wisteria sinensis",
+      "famille": "Fabacées",
+      "couleurs": [
+        "mauve",
+        "blanc"
+      ],
+      "origine": "Chine",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Liane vigoureuse aux longues grappes pendantes de fleurs parfumées. Elle peut vivre plus d'un siècle.",
+      "anecdote": "La plus grande glycine du monde, en Californie, couvre près de 4 000 m² et pèse environ 250 tonnes.",
+      "difficulte": 1,
+      "image": "assets/fleurs/glycine.jpg",
+      "credit": {
+        "auteur": "Krzysztof Golik",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Wisteria_sinensis_01.jpg"
+      }
+    },
+    {
+      "id": "camelia",
+      "nom": "Camélia du Japon",
+      "nomLatin": "Camellia japonica",
+      "famille": "Théacées",
+      "couleurs": [
+        "rouge",
+        "rose",
+        "blanc"
+      ],
+      "origine": "Japon, Chine, Corée",
+      "saison": [
+        "Hiver",
+        "Printemps"
+      ],
+      "description": "Arbuste au feuillage vernissé qui fleurit au cœur de l'hiver. Ses fleurs tombent entières au lieu de perdre leurs pétales.",
+      "anecdote": "Il est le proche cousin du théier, Camellia sinensis, dont les feuilles donnent le thé.",
+      "difficulte": 2,
+      "image": "assets/fleurs/camelia.jpg",
+      "credit": {
+        "auteur": "PumpkinSky",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Camellia_japonica_NBG.jpg"
+      }
+    },
+    {
+      "id": "rhododendron",
+      "nom": "Rhododendron pontique",
+      "nomLatin": "Rhododendron ponticum",
+      "famille": "Éricacées",
+      "couleurs": [
+        "mauve",
+        "rose"
+      ],
+      "origine": "Caucase, péninsule Ibérique",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Grand arbuste persistant aux bouquets de fleurs mauves en entonnoir. Il aime les sols acides et humides.",
+      "anecdote": "Son nectar contient des toxines : le « miel fou » produit à partir de ses fleurs peut être enivrant.",
+      "difficulte": 2,
+      "image": "assets/fleurs/rhododendron.jpg",
+      "credit": {
+        "auteur": "Dominicus Johannes Bergsma",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Bloeiwijze_Rhododendron_(Rhododendron_ponticum)._19-05-2026_(d.j.b.).jpg"
+      }
+    },
+    {
+      "id": "hortensia",
+      "nom": "Hortensia",
+      "nomLatin": "Hydrangea macrophylla",
+      "famille": "Hydrangéacées",
+      "couleurs": [
+        "bleu",
+        "rose",
+        "blanc"
+      ],
+      "origine": "Japon",
+      "saison": [
+        "Été"
+      ],
+      "description": "Arbuste aux grosses boules de fleurs, très présent en Bretagne. Ses fleurs voyantes sont en fait stériles.",
+      "anecdote": "Sa couleur dépend du sol : bleue en terre acide riche en aluminium, rose en terre calcaire.",
+      "difficulte": 1,
+      "image": "assets/fleurs/hortensia.jpg",
+      "credit": {
+        "auteur": "Raul654",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_-_Hortensia_hydrangea.jpg"
+      }
+    },
+    {
+      "id": "lys-blanc",
+      "nom": "Lis de la Madone",
+      "nomLatin": "Lilium candidum",
+      "famille": "Liliacées",
+      "couleurs": [
+        "blanc"
+      ],
+      "origine": "Balkans, Proche-Orient",
+      "saison": [
+        "Été"
+      ],
+      "description": "Plante à bulbe aux grandes fleurs blanches en trompette, au parfum puissant. Elle est cultivée depuis plus de 3 000 ans.",
+      "anecdote": "Symbole de pureté, il accompagne souvent la Vierge Marie dans les tableaux, d'où son nom.",
+      "difficulte": 2,
+      "image": "assets/fleurs/lys-blanc.jpg",
+      "credit": {
+        "auteur": "Roger Culos",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Lilium_candidum_MHNT.BOT.2011.18.27.jpg"
+      }
+    },
+    {
+      "id": "lys-tigre",
+      "nom": "Lis tigré",
+      "nomLatin": "Lilium lancifolium",
+      "famille": "Liliacées",
+      "couleurs": [
+        "orange",
+        "noir"
+      ],
+      "origine": "Chine, Corée, Japon",
+      "saison": [
+        "Été"
+      ],
+      "description": "Lis aux fleurs orange tachetées de noir, aux pétales retournés vers l'arrière. Il porte de petites bulbilles noires à l'aisselle des feuilles.",
+      "anecdote": "En Asie, ses bulbes sont consommés comme légume depuis des siècles.",
+      "difficulte": 2,
+      "image": "assets/fleurs/lys-tigre.jpg",
+      "credit": {
+        "auteur": "C T Johansson",
+        "licence": "CC BY 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Lilium_lancifolium-IMG_9248.jpg"
+      }
+    },
+    {
+      "id": "amaryllis",
+      "nom": "Amaryllis",
+      "nomLatin": "Hippeastrum sp.",
+      "famille": "Amaryllidacées",
+      "couleurs": [
+        "rouge",
+        "blanc",
+        "rose"
+      ],
+      "origine": "Amérique du Sud",
+      "saison": [
+        "Hiver"
+      ],
+      "description": "Plante à gros bulbe produisant une haute hampe couronnée de grandes fleurs en trompette. Elle fleurit à l'intérieur en plein hiver.",
+      "anecdote": "Le nom « amaryllis » désigne en botanique une autre plante d'Afrique du Sud ; celle des fleuristes est un Hippeastrum.",
+      "difficulte": 1,
+      "image": "assets/fleurs/amaryllis.jpg",
+      "credit": {
+        "auteur": "Agnes Monkelbaan",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Amaryllis_(Hippeastrum)_18-01-2025._(actm.)_04.jpg"
+      }
+    },
+    {
+      "id": "dahlia",
+      "nom": "Dahlia",
+      "nomLatin": "Dahlia pinnata",
+      "famille": "Astéracées",
+      "couleurs": [
+        "rouge",
+        "orange",
+        "rose",
+        "jaune",
+        "blanc"
+      ],
+      "origine": "Mexique",
+      "saison": [
+        "Été",
+        "Automne"
+      ],
+      "description": "Plante à tubercules aux fleurs très variées, de la petite pompon à la grande « décorative ». Il en existe plus de 50 000 variétés.",
+      "anecdote": "Les Aztèques consommaient ses tubercules ; il est aujourd'hui la fleur nationale du Mexique.",
+      "difficulte": 1,
+      "image": "assets/fleurs/dahlia.jpg",
+      "credit": {
+        "auteur": "BRPever",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Garden_Dahlia_flower.jpg"
+      }
+    },
+    {
+      "id": "chrysantheme",
+      "nom": "Chrysanthème",
+      "nomLatin": "Chrysanthemum x morifolium",
+      "famille": "Astéracées",
+      "couleurs": [
+        "jaune",
+        "blanc",
+        "rose",
+        "bordeaux"
+      ],
+      "origine": "Chine",
+      "saison": [
+        "Automne"
+      ],
+      "description": "Plante vivace qui fleurit tard en automne, aux capitules ronds et fournis. En France, on la dépose sur les tombes à la Toussaint.",
+      "anecdote": "Au Japon, le chrysanthème est l'emblème de la famille impériale, qui siège sur le « trône du Chrysanthème ».",
+      "difficulte": 1,
+      "image": "assets/fleurs/chrysantheme.jpg",
+      "credit": {
+        "auteur": "Masaki Ikeda",
+        "licence": "Public domain",
+        "lien": "https://commons.wikimedia.org/wiki/File:Chrysanthemum_morifolium_08NOV.jpg"
+      }
+    },
+    {
+      "id": "oeillet",
+      "nom": "Œillet",
+      "nomLatin": "Dianthus caryophyllus",
+      "famille": "Caryophyllacées",
+      "couleurs": [
+        "rouge",
+        "rose",
+        "blanc"
+      ],
+      "origine": "Bassin méditerranéen",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Fleur aux pétales finement dentelés et au parfum épicé de clou de girofle. C'est l'une des fleurs coupées les plus vendues.",
+      "anecdote": "Au Portugal, la « révolution des Œillets » de 1974 doit son nom aux fleurs glissées dans les canons des fusils.",
+      "difficulte": 1,
+      "image": "assets/fleurs/oeillet.jpg",
+      "credit": {
+        "auteur": "Andrewrp",
+        "licence": "CC BY 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Pink_carnation_crop_two.jpg"
+      }
+    },
+    {
+      "id": "gerbera",
+      "nom": "Gerbera",
+      "nomLatin": "Gerbera jamesonii",
+      "famille": "Astéracées",
+      "couleurs": [
+        "orange",
+        "rouge",
+        "rose",
+        "jaune"
+      ],
+      "origine": "Afrique du Sud",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Plante vivace aux grands capitules aux couleurs vives, rappelant une marguerite géante. Elle est très utilisée par les fleuristes.",
+      "anecdote": "Le « gerbera » doit son nom au naturaliste allemand Traugott Gerber.",
+      "difficulte": 1,
+      "image": "assets/fleurs/gerbera.jpg",
+      "credit": {
+        "auteur": "Prenn",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Gerbera_%C3%97_hybrida_01.JPG"
+      }
+    },
+    {
+      "id": "zinnia",
+      "nom": "Zinnia",
+      "nomLatin": "Zinnia elegans",
+      "famille": "Astéracées",
+      "couleurs": [
+        "rose",
+        "orange",
+        "rouge",
+        "jaune"
+      ],
+      "origine": "Mexique",
+      "saison": [
+        "Été",
+        "Automne"
+      ],
+      "description": "Plante annuelle aux fleurs vives et durables, appréciée des papillons. Elle supporte bien la chaleur et la sécheresse.",
+      "anecdote": "En 2016, un zinnia a été la première fleur à éclore dans la Station spatiale internationale.",
+      "difficulte": 2,
+      "image": "assets/fleurs/zinnia.jpg",
+      "credit": {
+        "auteur": "Simon Koopmann",
+        "licence": "CC BY-SA 2.0 de",
+        "lien": "https://commons.wikimedia.org/wiki/File:Zinnia_elegans_with_Bombus_01.JPG"
+      }
+    },
+    {
+      "id": "cosmos",
+      "nom": "Cosmos",
+      "nomLatin": "Cosmos bipinnatus",
+      "famille": "Astéracées",
+      "couleurs": [
+        "rose",
+        "blanc",
+        "pourpre"
+      ],
+      "origine": "Mexique",
+      "saison": [
+        "Été",
+        "Automne"
+      ],
+      "description": "Plante annuelle légère aux fleurs simples portées par des tiges fines et un feuillage plumeux. Elle se ressème d'une année sur l'autre.",
+      "anecdote": "Les moines espagnols l'ont nommé cosmos, « ordre et harmonie » en grec, pour la régularité de ses pétales.",
+      "difficulte": 1,
+      "image": "assets/fleurs/cosmos.jpg",
+      "credit": {
+        "auteur": "Ermell",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Cosmos_bipinnatus_Bl%C3%BCte-20230819-RM-123333.jpg"
+      }
+    },
+    {
+      "id": "souci",
+      "nom": "Souci",
+      "nomLatin": "Calendula officinalis",
+      "famille": "Astéracées",
+      "couleurs": [
+        "orange",
+        "jaune"
+      ],
+      "origine": "Bassin méditerranéen",
+      "saison": [
+        "Printemps",
+        "Été",
+        "Automne"
+      ],
+      "description": "Plante annuelle aux capitules orange vif, facile à cultiver. Ses fleurs sont utilisées en cosmétique pour apaiser la peau.",
+      "anecdote": "Ses pétales comestibles servaient autrefois à colorer le beurre et le fromage.",
+      "difficulte": 1,
+      "image": "assets/fleurs/souci.jpg",
+      "credit": {
+        "auteur": "Ermell",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Ringelblume_(Calendula_officinalis)_Bl%C3%BCte_focus_stack-20220619-RM-165610.jpg"
+      }
+    },
+    {
+      "id": "rose-d-inde",
+      "nom": "Rose d'Inde",
+      "nomLatin": "Tagetes erecta",
+      "famille": "Astéracées",
+      "couleurs": [
+        "orange",
+        "jaune"
+      ],
+      "origine": "Mexique, Amérique centrale",
+      "saison": [
+        "Été",
+        "Automne"
+      ],
+      "description": "Œillet d'Inde aux gros pompons orange ou jaunes, au feuillage odorant. Il éloignerait certains insectes du potager.",
+      "anecdote": "Au Mexique, on la nomme cempasúchil : ses pétales tracent le chemin des défunts lors du Jour des morts.",
+      "difficulte": 2,
+      "image": "assets/fleurs/rose-d-inde.jpg",
+      "credit": {
+        "auteur": "Joydeep",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Tagetes_erecta_30012013.jpg"
+      }
+    },
+    {
+      "id": "capucine",
+      "nom": "Capucine",
+      "nomLatin": "Tropaeolum majus",
+      "famille": "Tropæolacées",
+      "couleurs": [
+        "orange",
+        "rouge",
+        "jaune"
+      ],
+      "origine": "Andes",
+      "saison": [
+        "Été",
+        "Automne"
+      ],
+      "description": "Plante grimpante ou rampante aux feuilles rondes et aux fleurs en éperon. Fleurs, feuilles et boutons sont comestibles.",
+      "anecdote": "Ses feuilles hydrophobes font perler les gouttes de pluie comme des billes d'argent.",
+      "difficulte": 1,
+      "image": "assets/fleurs/capucine.jpg",
+      "credit": {
+        "auteur": "Ermell",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Close-up_of_Tropaeolum_majus_flowers_droplets_-20190830-RM-081005.jpg"
+      }
+    },
+    {
+      "id": "petunia",
+      "nom": "Pétunia",
+      "nomLatin": "Petunia x atkinsiana",
+      "famille": "Solanacées",
+      "couleurs": [
+        "violet",
+        "rose",
+        "blanc",
+        "rouge"
+      ],
+      "origine": "Amérique du Sud",
+      "saison": [
+        "Été"
+      ],
+      "description": "Plante de balcon aux fleurs en trompette, très florifère tout l'été. Elle appartient à la même famille que la tomate.",
+      "anecdote": "Son nom vient de petun, un mot tupi désignant le tabac, son proche parent.",
+      "difficulte": 1,
+      "image": "assets/fleurs/petunia.jpg",
+      "credit": {
+        "auteur": "kallerna",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Petunia_x_hybrida.JPG"
+      }
+    },
+    {
+      "id": "geranium",
+      "nom": "Géranium des balcons",
+      "nomLatin": "Pelargonium x hortorum",
+      "famille": "Géraniacées",
+      "couleurs": [
+        "rouge",
+        "rose",
+        "blanc"
+      ],
+      "origine": "Afrique du Sud",
+      "saison": [
+        "Printemps",
+        "Été",
+        "Automne"
+      ],
+      "description": "Plante en pot très populaire aux ombelles de fleurs vives et aux feuilles marquées d'un anneau sombre. Botaniquement, c'est un pélargonium.",
+      "anecdote": "Son fruit en forme de bec de cigogne a donné son nom au genre : pelargos signifie cigogne en grec.",
+      "difficulte": 1,
+      "image": "assets/fleurs/geranium.jpg",
+      "credit": {
+        "auteur": "Agnes Monkelbaan",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Staande_geranium_Pelargonium_zonale_wit._20-06-2025._(actm.)_02.jpg"
+      }
+    },
+    {
+      "id": "begonia",
+      "nom": "Bégonia",
+      "nomLatin": "Begonia sp.",
+      "famille": "Bégoniacées",
+      "couleurs": [
+        "rose",
+        "rouge",
+        "blanc",
+        "orange"
+      ],
+      "origine": "Régions tropicales",
+      "saison": [
+        "Été",
+        "Automne"
+      ],
+      "description": "Plante d'ombre aux feuilles charnues souvent asymétriques et aux fleurs cireuses. Le genre compte près de 2 000 espèces.",
+      "anecdote": "Il doit son nom à Michel Bégon, intendant de Saint-Domingue sous Louis XIV.",
+      "difficulte": 2,
+      "image": "assets/fleurs/begonia.jpg",
+      "credit": {
+        "auteur": "Mike Peel",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Begonia_%27Saturn%27,_Tatton_Park.jpg"
+      }
+    },
+    {
+      "id": "fuchsia",
+      "nom": "Fuchsia",
+      "nomLatin": "Fuchsia magellanica",
+      "famille": "Onagracées",
+      "couleurs": [
+        "rouge",
+        "violet"
+      ],
+      "origine": "Chili, Argentine",
+      "saison": [
+        "Été",
+        "Automne"
+      ],
+      "description": "Arbuste aux fleurs pendantes comme des boucles d'oreilles, au calice rouge et aux pétales violets. Il apprécie la fraîcheur.",
+      "anecdote": "Dans son pays d'origine, il est pollinisé par des colibris attirés par ses clochettes rouges.",
+      "difficulte": 2,
+      "image": "assets/fleurs/fuchsia.jpg",
+      "credit": {
+        "auteur": "Alvesgaspar",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Fuchsia_October_2014-1a.jpg"
+      }
+    },
+    {
+      "id": "bougainvillier",
+      "nom": "Bougainvillier",
+      "nomLatin": "Bougainvillea spectabilis",
+      "famille": "Nyctaginacées",
+      "couleurs": [
+        "fuchsia",
+        "violet",
+        "orange"
+      ],
+      "origine": "Brésil",
+      "saison": [
+        "Printemps",
+        "Été",
+        "Automne"
+      ],
+      "description": "Liane épineuse couverte de couleurs éclatantes sur les murs des régions chaudes. Ses parties colorées sont des bractées, pas des pétales.",
+      "anecdote": "Les vraies fleurs, minuscules et blanches, sont cachées au centre des bractées.",
+      "difficulte": 2,
+      "image": "assets/fleurs/bougainvillier.jpg",
+      "credit": {
+        "auteur": "Prenn",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Bougainvillea_spectabilis_01.JPG"
+      }
+    },
+    {
+      "id": "frangipanier",
+      "nom": "Frangipanier",
+      "nomLatin": "Plumeria rubra",
+      "famille": "Apocynacées",
+      "couleurs": [
+        "blanc",
+        "jaune",
+        "rose"
+      ],
+      "origine": "Mexique, Amérique centrale",
+      "saison": [
+        "Été"
+      ],
+      "description": "Petit arbre tropical aux fleurs cireuses et très parfumées, souvent utilisées pour les colliers polynésiens. Ses branches sont épaisses et charnues.",
+      "anecdote": "Ses fleurs n'ont pas de nectar : elles attirent les papillons de nuit par leur parfum, sans les récompenser.",
+      "difficulte": 2,
+      "image": "assets/fleurs/frangipanier.jpg",
+      "credit": {
+        "auteur": "Vengolis",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Plumeria_rubra_2852.jpg"
+      }
+    },
+    {
+      "id": "jasmin",
+      "nom": "Jasmin officinal",
+      "nomLatin": "Jasminum officinale",
+      "famille": "Oléacées",
+      "couleurs": [
+        "blanc"
+      ],
+      "origine": "Himalaya, Chine",
+      "saison": [
+        "Été"
+      ],
+      "description": "Liane aux petites fleurs blanches étoilées dont le parfum est plus intense le soir. Il est cultivé pour la parfumerie à Grasse.",
+      "anecdote": "Il faut environ 8 000 fleurs de jasmin, cueillies à la main, pour obtenir un gramme d'absolue.",
+      "difficulte": 2,
+      "image": "assets/fleurs/jasmin.jpg",
+      "credit": {
+        "auteur": "Dinesh Valke",
+        "licence": "CC BY-SA 2.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Jasminum_officinale_(2464481307).jpg"
+      }
+    },
+    {
+      "id": "gardenia",
+      "nom": "Gardénia",
+      "nomLatin": "Gardenia jasminoides",
+      "famille": "Rubiacées",
+      "couleurs": [
+        "blanc",
+        "crème"
+      ],
+      "origine": "Chine, Japon",
+      "saison": [
+        "Été"
+      ],
+      "description": "Arbuste persistant aux fleurs blanches cireuses et très parfumées. Il exige un sol acide et une atmosphère humide.",
+      "anecdote": "En Chine, ses fruits servent depuis des siècles de colorant jaune alimentaire.",
+      "difficulte": 2,
+      "image": "assets/fleurs/gardenia.jpg",
+      "credit": {
+        "auteur": "qwright10",
+        "licence": "CC0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Gardenia_Jasminoides_Flower.jpg"
+      }
+    },
+    {
+      "id": "nenuphar",
+      "nom": "Nénuphar blanc",
+      "nomLatin": "Nymphaea alba",
+      "famille": "Nymphéacées",
+      "couleurs": [
+        "blanc",
+        "jaune"
+      ],
+      "origine": "Europe, Afrique du Nord",
+      "saison": [
+        "Été"
+      ],
+      "description": "Plante aquatique aux feuilles rondes flottantes et aux fleurs blanches qui s'ouvrent le jour. Ses racines plongent dans la vase.",
+      "anecdote": "Claude Monet a peint près de 250 toiles représentant les nymphéas de son jardin de Giverny.",
+      "difficulte": 1,
+      "image": "assets/fleurs/nenuphar.jpg",
+      "credit": {
+        "auteur": "DerHexer",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Nymphaea_alba_in_Duisburg.jpg"
+      }
+    },
+    {
+      "id": "jacinthe-d-eau",
+      "nom": "Jacinthe d'eau",
+      "nomLatin": "Pontederia crassipes",
+      "famille": "Pontédériacées",
+      "couleurs": [
+        "mauve",
+        "jaune"
+      ],
+      "origine": "Bassin amazonien",
+      "saison": [
+        "Été"
+      ],
+      "description": "Plante flottante aux fleurs mauves et aux pétioles renflés remplis d'air. Elle se multiplie très vite.",
+      "anecdote": "Considérée comme l'une des pires plantes invasives au monde, elle peut couvrir des lacs entiers.",
+      "difficulte": 3,
+      "image": "assets/fleurs/jacinthe-d-eau.jpg",
+      "credit": {
+        "auteur": "Wilfredor",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Eichhornia_crassipes_from_Maracaibo.jpg"
+      }
+    },
+    {
+      "id": "anemone",
+      "nom": "Anémone des fleuristes",
+      "nomLatin": "Anemone coronaria",
+      "famille": "Renonculacées",
+      "couleurs": [
+        "rouge",
+        "bleu",
+        "blanc",
+        "violet"
+      ],
+      "origine": "Bassin méditerranéen",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Plante à tubercule aux fleurs vives entourant un cœur noir. Elle pousse à l'état sauvage dans les champs du Proche-Orient.",
+      "anecdote": "Son nom vient du grec anemos, le vent : ses graines plumeuses sont dispersées par les rafales.",
+      "difficulte": 2,
+      "image": "assets/fleurs/anemone.jpg",
+      "credit": {
+        "auteur": "Ermell",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Anemone_coronaria_focus_stack-20220320-RM-144602.jpg"
+      }
+    },
+    {
+      "id": "renoncule",
+      "nom": "Renoncule des fleuristes",
+      "nomLatin": "Ranunculus asiaticus",
+      "famille": "Renonculacées",
+      "couleurs": [
+        "rose",
+        "orange",
+        "blanc",
+        "rouge"
+      ],
+      "origine": "Bassin méditerranéen oriental",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Plante à griffes aux fleurs doubles composées de dizaines de pétales fins comme du papier de soie. Elle est très appréciée en bouquet de mariage.",
+      "anecdote": "Son nom vient du latin rana, la grenouille, car beaucoup de renoncules aiment les lieux humides.",
+      "difficulte": 2,
+      "image": "assets/fleurs/renoncule.jpg",
+      "credit": {
+        "auteur": "SuperJew",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Persian_Buttercup_01.jpg"
+      }
+    },
+    {
+      "id": "bouton-d-or",
+      "nom": "Bouton d'or",
+      "nomLatin": "Ranunculus acris",
+      "famille": "Renonculacées",
+      "couleurs": [
+        "jaune"
+      ],
+      "origine": "Europe, Asie",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Fleur sauvage des prairies aux pétales jaunes brillants comme vernis. Elle est toxique pour le bétail, qui l'évite.",
+      "anecdote": "Les enfants la placent sous le menton : un reflet jaune signifierait que l'on aime le beurre.",
+      "difficulte": 1,
+      "image": "assets/fleurs/bouton-d-or.jpg",
+      "credit": {
+        "auteur": "JackyM59",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Renoncule_%C3%A2cre_(Ranunculus_acris).jpg"
+      }
+    },
+    {
+      "id": "digitale",
+      "nom": "Digitale pourpre",
+      "nomLatin": "Digitalis purpurea",
+      "famille": "Plantaginacées",
+      "couleurs": [
+        "pourpre",
+        "rose",
+        "blanc"
+      ],
+      "origine": "Europe de l'Ouest",
+      "saison": [
+        "Été"
+      ],
+      "description": "Grande plante bisannuelle aux fleurs en doigts de gant tachetées à l'intérieur. Elle pousse en lisière de forêt.",
+      "anecdote": "Très toxique, elle a pourtant donné la digitaline, un médicament pour le cœur.",
+      "difficulte": 2,
+      "image": "assets/fleurs/digitale.jpg",
+      "credit": {
+        "auteur": "Norbert Nagel",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Digitalis_purpurea_-_Purple_Foxglove_-_Roter_Fingerhut_-_Hesse_-_Germany_-_04.jpg"
+      }
+    },
+    {
+      "id": "lupin",
+      "nom": "Lupin",
+      "nomLatin": "Lupinus polyphyllus",
+      "famille": "Fabacées",
+      "couleurs": [
+        "bleu",
+        "violet",
+        "rose"
+      ],
+      "origine": "Ouest de l'Amérique du Nord",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Plante vivace aux hauts épis de fleurs en forme de papillon. Ses racines enrichissent le sol en azote.",
+      "anecdote": "En Islande et en Nouvelle-Zélande, il est devenu envahissant et colore des paysages entiers.",
+      "difficulte": 2,
+      "image": "assets/fleurs/lupin.jpg",
+      "credit": {
+        "auteur": "George Chernilevsky",
+        "licence": "Public domain",
+        "lien": "https://commons.wikimedia.org/wiki/File:Lupinus_polyphyllus_UA_2015_G5.jpg"
+      }
+    },
+    {
+      "id": "delphinium",
+      "nom": "Delphinium",
+      "nomLatin": "Delphinium elatum",
+      "famille": "Renonculacées",
+      "couleurs": [
+        "bleu",
+        "violet",
+        "blanc"
+      ],
+      "origine": "Europe, Asie",
+      "saison": [
+        "Été"
+      ],
+      "description": "Grande vivace aux longues hampes de fleurs bleues munies d'un éperon. Elle peut dépasser deux mètres.",
+      "anecdote": "Son nom vient du grec delphis, dauphin : le bouton floral rappelle la forme de l'animal.",
+      "difficulte": 2,
+      "image": "assets/fleurs/delphinium.jpg",
+      "credit": {
+        "auteur": "Ermell",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Delphinium_elatum-20200616-RM-080831.jpg"
+      }
+    },
+    {
+      "id": "ancolie",
+      "nom": "Ancolie commune",
+      "nomLatin": "Aquilegia vulgaris",
+      "famille": "Renonculacées",
+      "couleurs": [
+        "bleu",
+        "violet",
+        "rose",
+        "blanc"
+      ],
+      "origine": "Europe",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Plante des lisières aux fleurs pendantes dotées de cinq éperons recourbés. Elle se ressème facilement au jardin.",
+      "anecdote": "Son nom latin vient d'aquila, l'aigle : ses éperons rappelleraient des serres.",
+      "difficulte": 2,
+      "image": "assets/fleurs/ancolie.jpg",
+      "credit": {
+        "auteur": "Ermell",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Akeleibl%C3%BCte_(Aquilegia_vulgaris)-20220508-RM-112027.jpg"
+      }
+    },
+    {
+      "id": "campanule",
+      "nom": "Campanule à feuilles rondes",
+      "nomLatin": "Campanula rotundifolia",
+      "famille": "Campanulacées",
+      "couleurs": [
+        "bleu",
+        "violet"
+      ],
+      "origine": "Europe, Amérique du Nord",
+      "saison": [
+        "Été"
+      ],
+      "description": "Petite plante des pelouses sèches aux clochettes bleues suspendues à des tiges très fines. Malgré son nom, ses feuilles de tige sont étroites.",
+      "anecdote": "Campanula signifie « petite cloche » en latin.",
+      "difficulte": 2,
+      "image": "assets/fleurs/campanule.jpg",
+      "credit": {
+        "auteur": "Jörg Hempel",
+        "licence": "CC BY-SA 3.0 de",
+        "lien": "https://commons.wikimedia.org/wiki/File:Campanula_rotundifolia_LC0321.jpg"
+      }
+    },
+    {
+      "id": "gentiane",
+      "nom": "Gentiane acaule",
+      "nomLatin": "Gentiana acaulis",
+      "famille": "Gentianacées",
+      "couleurs": [
+        "bleu"
+      ],
+      "origine": "Alpes, Pyrénées",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Plante de montagne aux grandes trompettes d'un bleu profond, presque sans tige. Elle pousse dans les pelouses alpines.",
+      "anecdote": "Elle doit son nom à Gentius, roi d'Illyrie, qui aurait découvert ses vertus médicinales.",
+      "difficulte": 2,
+      "image": "assets/fleurs/gentiane.jpg",
+      "credit": {
+        "auteur": "Petar Milošević",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Gentiana_acaulis_(stemless_gentian).jpg"
+      }
+    },
+    {
+      "id": "cirse",
+      "nom": "Cirse commun",
+      "nomLatin": "Cirsium vulgare",
+      "famille": "Astéracées",
+      "couleurs": [
+        "pourpre"
+      ],
+      "origine": "Europe, Asie",
+      "saison": [
+        "Été"
+      ],
+      "description": "Grand chardon épineux aux capitules pourpres très visités par les insectes. Ses graines duveteuses volent au vent.",
+      "anecdote": "Un chardon figure sur l'emblème de l'Écosse : il aurait trahi des envahisseurs qui marchaient pieds nus.",
+      "difficulte": 2,
+      "image": "assets/fleurs/cirse.jpg",
+      "credit": {
+        "auteur": "Dominicus Johannes Bergsma",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Mooie_bloeiwijze_van_een_Speerdistel_(Cirsium_vulgare)_03.jpg"
+      }
+    },
+    {
+      "id": "bruyere",
+      "nom": "Callune",
+      "nomLatin": "Calluna vulgaris",
+      "famille": "Éricacées",
+      "couleurs": [
+        "rose",
+        "mauve"
+      ],
+      "origine": "Europe",
+      "saison": [
+        "Été",
+        "Automne"
+      ],
+      "description": "Petit arbrisseau des landes couvert de minuscules fleurs roses en fin d'été. Il colore de vastes étendues.",
+      "anecdote": "Le miel de callune est si épais qu'il forme un gel et doit être remué pour être extrait.",
+      "difficulte": 2,
+      "image": "assets/fleurs/bruyere.jpg",
+      "credit": {
+        "auteur": "Robert Flogaus-Faust",
+        "licence": "CC BY 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Calluna_vulgaris_RF.jpg"
+      }
+    },
+    {
+      "id": "ajonc",
+      "nom": "Ajonc d'Europe",
+      "nomLatin": "Ulex europaeus",
+      "famille": "Fabacées",
+      "couleurs": [
+        "jaune"
+      ],
+      "origine": "Europe de l'Ouest",
+      "saison": [
+        "Hiver",
+        "Printemps"
+      ],
+      "description": "Arbuste très épineux des landes atlantiques, couvert de fleurs jaunes au parfum de noix de coco. Il fleurit presque toute l'année.",
+      "anecdote": "Un dicton anglais dit : « quand l'ajonc n'est pas en fleur, les baisers ne sont plus à la mode ».",
+      "difficulte": 2,
+      "image": "assets/fleurs/ajonc.jpg",
+      "credit": {
+        "auteur": "Fernando Losada Rodríguez",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Ulex_europaeus.003_-_Zapateira.JPG"
+      }
+    },
+    {
+      "id": "genet",
+      "nom": "Genêt à balais",
+      "nomLatin": "Cytisus scoparius",
+      "famille": "Fabacées",
+      "couleurs": [
+        "jaune"
+      ],
+      "origine": "Europe",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Arbuste aux tiges vertes et souples, couvert au printemps de fleurs jaune vif. Ses rameaux servaient à fabriquer des balais.",
+      "anecdote": "La dynastie des Plantagenêt doit son nom au brin de genêt que portait son fondateur.",
+      "difficulte": 2,
+      "image": "assets/fleurs/genet.jpg",
+      "credit": {
+        "auteur": "Tony Wills",
+        "licence": "CC BY 2.5",
+        "lien": "https://commons.wikimedia.org/wiki/File:Cytisus_scoparius_Wellington.jpg"
+      }
+    },
+    {
+      "id": "mimosa",
+      "nom": "Mimosa",
+      "nomLatin": "Acacia dealbata",
+      "famille": "Fabacées",
+      "couleurs": [
+        "jaune"
+      ],
+      "origine": "Sud-est de l'Australie",
+      "saison": [
+        "Hiver"
+      ],
+      "description": "Arbre au feuillage argenté couvert en hiver de petites boules jaunes parfumées. Il illumine la Côte d'Azur en février.",
+      "anecdote": "Le « mimosa » des fleuristes est en réalité un acacia ; le vrai Mimosa est une autre plante dont les feuilles se replient au toucher.",
+      "difficulte": 1,
+      "image": "assets/fleurs/mimosa.jpg",
+      "credit": {
+        "auteur": "Pavithra mallan",
+        "licence": "CC0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Acacia_dealbata_flowers.jpg"
+      }
+    },
+    {
+      "id": "aubepine",
+      "nom": "Aubépine",
+      "nomLatin": "Crataegus monogyna",
+      "famille": "Rosacées",
+      "couleurs": [
+        "blanc"
+      ],
+      "origine": "Europe",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Arbuste épineux des haies couvert de fleurs blanches au printemps, puis de petits fruits rouges. Il vit très longtemps.",
+      "anecdote": "Ses fleurs et ses feuilles sont utilisées en tisane pour calmer le cœur et le stress.",
+      "difficulte": 2,
+      "image": "assets/fleurs/aubepine.jpg",
+      "credit": {
+        "auteur": "Ermell",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Wei%C3%9Fdornbl%C3%BCte_Crataegus_monogyna_-20220509-RM-104145.jpg"
+      }
+    },
+    {
+      "id": "sureau",
+      "nom": "Sureau noir",
+      "nomLatin": "Sambucus nigra",
+      "famille": "Adoxacées",
+      "couleurs": [
+        "crème",
+        "blanc"
+      ],
+      "origine": "Europe",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Arbuste aux larges ombelles de petites fleurs crème au parfum musqué, suivies de baies noires. Il pousse près des habitations.",
+      "anecdote": "Ses fleurs servent à préparer des sirops, des beignets et des limonades.",
+      "difficulte": 2,
+      "image": "assets/fleurs/sureau.jpg",
+      "credit": {
+        "auteur": "Jonathan Billinger",
+        "licence": "CC BY-SA 2.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Elder_flowers,_Sambucus_nigra_-_geograph.org.uk_-_5006459.jpg"
+      }
+    },
+    {
+      "id": "trefle",
+      "nom": "Trèfle des prés",
+      "nomLatin": "Trifolium pratense",
+      "famille": "Fabacées",
+      "couleurs": [
+        "rose",
+        "pourpre"
+      ],
+      "origine": "Europe, Asie",
+      "saison": [
+        "Printemps",
+        "Été",
+        "Automne"
+      ],
+      "description": "Plante fourragère aux têtes de fleurs roses, très appréciée des bourdons. Ses feuilles ont trois folioles.",
+      "anecdote": "Trouver un trèfle à quatre feuilles, une mutation rare, est censé porter chance.",
+      "difficulte": 1,
+      "image": "assets/fleurs/trefle.jpg",
+      "credit": {
+        "auteur": "Robert Flogaus-Faust",
+        "licence": "CC BY 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Trifolium_pratense_RF.jpg"
+      }
+    },
+    {
+      "id": "ophrys-abeille",
+      "nom": "Ophrys abeille",
+      "nomLatin": "Ophrys apifera",
+      "famille": "Orchidacées",
+      "couleurs": [
+        "rose",
+        "brun"
+      ],
+      "origine": "Europe, Afrique du Nord",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Orchidée sauvage dont le labelle imite le corps velu d'une abeille. Elle pousse dans les pelouses calcaires.",
+      "anecdote": "Elle imite une abeille femelle pour attirer les mâles, mais en Europe du Nord elle finit le plus souvent par s'autoféconder.",
+      "difficulte": 3,
+      "image": "assets/fleurs/ophrys-abeille.jpg",
+      "credit": {
+        "auteur": "Tuxyso",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Ophrys_apifera_Bienen-Ragwurz_2014.jpg"
+      }
+    },
+    {
+      "id": "sabot-de-venus",
+      "nom": "Sabot de Vénus",
+      "nomLatin": "Cypripedium calceolus",
+      "famille": "Orchidacées",
+      "couleurs": [
+        "jaune",
+        "brun"
+      ],
+      "origine": "Europe, Asie",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Orchidée sauvage rare au labelle jaune en forme de petit sabot, entouré de pétales bruns torsadés. Elle est strictement protégée.",
+      "anecdote": "Les insectes tombent dans le sabot et ne peuvent en sortir qu'en frôlant le pollen.",
+      "difficulte": 3,
+      "image": "assets/fleurs/sabot-de-venus.jpg",
+      "credit": {
+        "auteur": "Bouke ten Cate",
+        "licence": "CC BY 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Vrouwenschoentje_-_lady%27s_slipper_-_Cypripedium_calceolus_3.jpg"
+      }
+    },
+    {
+      "id": "vanille",
+      "nom": "Vanillier",
+      "nomLatin": "Vanilla planifolia",
+      "famille": "Orchidacées",
+      "couleurs": [
+        "vert pâle",
+        "jaune"
+      ],
+      "origine": "Mexique, Amérique centrale",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Orchidée grimpante dont les gousses fermentées donnent la vanille. Chaque fleur ne s'ouvre que quelques heures.",
+      "anecdote": "En 1841, Edmond Albius, un esclave de 12 ans à La Réunion, inventa la pollinisation manuelle encore utilisée aujourd'hui.",
+      "difficulte": 3,
+      "image": "assets/fleurs/vanille.jpg",
+      "credit": {
+        "auteur": "Everglades National Park",
+        "licence": "Public domain",
+        "lien": "https://commons.wikimedia.org/wiki/File:Vanilla_planifolia_1.jpg"
+      }
+    },
+    {
+      "id": "cattleya",
+      "nom": "Cattleya",
+      "nomLatin": "Cattleya sp.",
+      "famille": "Orchidacées",
+      "couleurs": [
+        "mauve",
+        "blanc",
+        "rose"
+      ],
+      "origine": "Amérique tropicale",
+      "saison": [
+        "Automne",
+        "Hiver"
+      ],
+      "description": "Orchidée aux grandes fleurs parfumées et au labelle frisé, surnommée la « reine des orchidées ». Elle pousse sur les arbres.",
+      "anecdote": "Elle porte le nom de William Cattley, un horticulteur anglais qui la fit fleurir le premier en Europe.",
+      "difficulte": 3,
+      "image": "assets/fleurs/cattleya.jpg",
+      "credit": {
+        "auteur": "Marie-Lan Nguyen",
+        "licence": "CC BY 2.5",
+        "lien": "https://commons.wikimedia.org/wiki/File:Cattleya_Beaumesnil_Parme_1001_Orchids.jpg"
+      }
+    },
+    {
+      "id": "heliconia",
+      "nom": "Héliconia",
+      "nomLatin": "Heliconia rostrata",
+      "famille": "Héliconiacées",
+      "couleurs": [
+        "rouge",
+        "jaune",
+        "vert"
+      ],
+      "origine": "Amérique du Sud",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Plante tropicale aux inflorescences pendantes formées de bractées rouges et jaunes en zigzag. On la surnomme « pince de homard ».",
+      "anecdote": "Ses bractées en forme de coupes recueillent l'eau de pluie, où vivent de minuscules insectes.",
+      "difficulte": 3,
+      "image": "assets/fleurs/heliconia.jpg",
+      "credit": {
+        "auteur": "William Crochot (Medium69)",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Heliconia_Rostrata_-_72.jpg"
+      }
+    },
+    {
+      "id": "anthurium",
+      "nom": "Anthurium",
+      "nomLatin": "Anthurium andraeanum",
+      "famille": "Aracées",
+      "couleurs": [
+        "rouge",
+        "rose",
+        "blanc"
+      ],
+      "origine": "Colombie, Équateur",
+      "saison": [
+        "Printemps",
+        "Été",
+        "Automne",
+        "Hiver"
+      ],
+      "description": "Plante d'intérieur à la spathe rouge vernissée en forme de cœur, d'où sort un spadice jaune. Elle fleurit toute l'année.",
+      "anecdote": "La partie colorée n'est pas une fleur : les vraies fleurs sont les minuscules points du spadice.",
+      "difficulte": 2,
+      "image": "assets/fleurs/anthurium.jpg",
+      "credit": {
+        "auteur": "Agnes Monkelbaan",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Anthurium_(Flamingoplant)_12-08-2019_(actm)_01.jpg"
+      }
+    },
+    {
+      "id": "canna",
+      "nom": "Balisier",
+      "nomLatin": "Canna indica",
+      "famille": "Cannacées",
+      "couleurs": [
+        "rouge",
+        "orange",
+        "jaune"
+      ],
+      "origine": "Amérique tropicale",
+      "saison": [
+        "Été",
+        "Automne"
+      ],
+      "description": "Grande plante à rhizome aux larges feuilles et aux fleurs vives. Elle donne une touche exotique aux massifs d'été.",
+      "anecdote": "Ses graines sont si dures et rondes qu'elles servent de perles et même de plombs de chasse, d'où son nom anglais Indian shot.",
+      "difficulte": 2,
+      "image": "assets/fleurs/canna.jpg",
+      "credit": {
+        "auteur": "Petro Stelte",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Canna-indica-Sitia-Crete-Greece.jpg"
+      }
+    },
+    {
+      "id": "agapanthe",
+      "nom": "Agapanthe",
+      "nomLatin": "Agapanthus praecox",
+      "famille": "Amaryllidacées",
+      "couleurs": [
+        "bleu",
+        "blanc"
+      ],
+      "origine": "Afrique du Sud",
+      "saison": [
+        "Été"
+      ],
+      "description": "Plante vivace aux grosses ombelles sphériques de fleurs bleues, portées par une haute tige. Elle se plaît en bord de mer.",
+      "anecdote": "Son nom signifie « fleur de l'amour » en grec, de agape, l'amour, et anthos, la fleur.",
+      "difficulte": 2,
+      "image": "assets/fleurs/agapanthe.jpg",
+      "credit": {
+        "auteur": "Dominicus Johannes Bergsma",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Agapanthus_praecox_Snow_White._03-08-2024_(d.j.b.).jpg"
+      }
+    },
+    {
+      "id": "clivia",
+      "nom": "Clivia",
+      "nomLatin": "Clivia miniata",
+      "famille": "Amaryllidacées",
+      "couleurs": [
+        "orange",
+        "jaune"
+      ],
+      "origine": "Afrique du Sud",
+      "saison": [
+        "Hiver",
+        "Printemps"
+      ],
+      "description": "Plante d'ombre aux feuilles en lanières et aux bouquets de fleurs orange en trompette. Elle fleurit en fin d'hiver.",
+      "anecdote": "Elle porte le nom de Lady Charlotte Clive, duchesse de Northumberland, qui la fit fleurir la première en Angleterre.",
+      "difficulte": 2,
+      "image": "assets/fleurs/clivia.jpg",
+      "credit": {
+        "auteur": "JLPC",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Clivia_FR_2013.jpg"
+      }
+    },
+    {
+      "id": "freesia",
+      "nom": "Freesia",
+      "nomLatin": "Freesia sp.",
+      "famille": "Iridacées",
+      "couleurs": [
+        "jaune",
+        "blanc",
+        "rose",
+        "violet"
+      ],
+      "origine": "Afrique du Sud",
+      "saison": [
+        "Printemps"
+      ],
+      "description": "Plante à cormus aux fleurs en entonnoir alignées d'un seul côté de la tige. Son parfum fruité est très recherché.",
+      "anecdote": "Les fleurs s'ouvrent les unes après les autres, de la base vers la pointe de l'épi.",
+      "difficulte": 2,
+      "image": "assets/fleurs/freesia.jpg",
+      "credit": {
+        "auteur": "Alvesgaspar",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Freesia_February_2013-1.jpg"
+      }
+    },
+    {
+      "id": "glaieul",
+      "nom": "Glaïeul",
+      "nomLatin": "Gladiolus x hortulanus",
+      "famille": "Iridacées",
+      "couleurs": [
+        "rouge",
+        "rose",
+        "blanc",
+        "jaune"
+      ],
+      "origine": "Afrique du Sud",
+      "saison": [
+        "Été"
+      ],
+      "description": "Plante à bulbe aux longs épis de fleurs en entonnoir et aux feuilles en forme d'épée. Elle est très cultivée pour les bouquets.",
+      "anecdote": "Son nom vient du latin gladius, le glaive des gladiateurs, à cause de ses feuilles pointues.",
+      "difficulte": 1,
+      "image": "assets/fleurs/glaieul.jpg",
+      "credit": {
+        "auteur": "ShohagS",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Gladiolus_red_02.jpg"
+      }
+    },
+    {
+      "id": "echinacee",
+      "nom": "Échinacée pourpre",
+      "nomLatin": "Echinacea purpurea",
+      "famille": "Astéracées",
+      "couleurs": [
+        "pourpre",
+        "orange"
+      ],
+      "origine": "Est de l'Amérique du Nord",
+      "saison": [
+        "Été",
+        "Automne"
+      ],
+      "description": "Vivace aux capitules roses à cœur bombé et épineux, très mellifère. Elle supporte bien la sécheresse.",
+      "anecdote": "Son nom vient du grec echinos, le hérisson, à cause de son cœur hérissé.",
+      "difficulte": 2,
+      "image": "assets/fleurs/echinacee.jpg",
+      "credit": {
+        "auteur": "Diego Delso",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Echinacea_purpurea,_Jard%C3%ADn_Bot%C3%A1nico,_M%C3%BAnich,_Alemania,_2013-09-08,_DD_01.jpg"
+      }
+    },
+    {
+      "id": "rudbeckia",
+      "nom": "Rudbeckia hérissé",
+      "nomLatin": "Rudbeckia hirta",
+      "famille": "Astéracées",
+      "couleurs": [
+        "jaune",
+        "brun"
+      ],
+      "origine": "Amérique du Nord",
+      "saison": [
+        "Été",
+        "Automne"
+      ],
+      "description": "Plante aux capitules jaune d'or centrés d'un cœur brun foncé, surnommée « Suzanne aux yeux noirs ». Ses tiges sont velues.",
+      "anecdote": "C'est la fleur emblème de l'État du Maryland, aux États-Unis.",
+      "difficulte": 2,
+      "image": "assets/fleurs/rudbeckia.jpg",
+      "credit": {
+        "auteur": "Acabashi",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:%22Rudbeckia_hirta%22_Black-eyed_Susan_Gibberd_Garden_Essex_England_(cropped).JPG"
+      }
+    },
+    {
+      "id": "aster",
+      "nom": "Aster amelle",
+      "nomLatin": "Aster amellus",
+      "famille": "Astéracées",
+      "couleurs": [
+        "violet",
+        "jaune"
+      ],
+      "origine": "Europe, Asie",
+      "saison": [
+        "Été",
+        "Automne"
+      ],
+      "description": "Vivace des coteaux calcaires aux capitules mauves à cœur jaune, qui fleurit à la fin de l'été. Elle est protégée en France.",
+      "anecdote": "Aster signifie « étoile » en grec, en référence à la forme de ses capitules.",
+      "difficulte": 2,
+      "image": "assets/fleurs/aster.jpg",
+      "credit": {
+        "auteur": "Robert Flogaus-Faust",
+        "licence": "CC BY 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Aster_amellus_RF.jpg"
+      }
+    },
+    {
+      "id": "colchique",
+      "nom": "Colchique d'automne",
+      "nomLatin": "Colchicum autumnale",
+      "famille": "Colchicacées",
+      "couleurs": [
+        "mauve",
+        "rose"
+      ],
+      "origine": "Europe",
+      "saison": [
+        "Automne"
+      ],
+      "description": "Plante des prés humides dont les fleurs roses sortent de terre sans feuilles à l'automne. Elle est extrêmement toxique.",
+      "anecdote": "Ses feuilles et ses fruits n'apparaissent qu'au printemps suivant, d'où son surnom de « fils avant le père ».",
+      "difficulte": 2,
+      "image": "assets/fleurs/colchique.jpg",
+      "credit": {
+        "auteur": "Wolfgang Moroder",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Colchicum_autumnale_Pilat.jpg"
+      }
+    },
+    {
+      "id": "cyclamen",
+      "nom": "Cyclamen de Perse",
+      "nomLatin": "Cyclamen persicum",
+      "famille": "Primulacées",
+      "couleurs": [
+        "rose",
+        "rouge",
+        "blanc"
+      ],
+      "origine": "Proche-Orient",
+      "saison": [
+        "Automne",
+        "Hiver"
+      ],
+      "description": "Plante à tubercule aux fleurs dont les pétales sont relevés vers le haut. Ses feuilles en cœur sont marbrées d'argent.",
+      "anecdote": "Après la floraison, la tige s'enroule en spirale pour déposer ses graines près du sol.",
+      "difficulte": 1,
+      "image": "assets/fleurs/cyclamen.jpg",
+      "credit": {
+        "auteur": "Zeynel Cebeci",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Cyclamen_persicum_7.jpg"
+      }
+    },
+    {
+      "id": "rose-de-noel",
+      "nom": "Rose de Noël",
+      "nomLatin": "Helleborus niger",
+      "famille": "Renonculacées",
+      "couleurs": [
+        "blanc",
+        "rose"
+      ],
+      "origine": "Alpes, Europe centrale",
+      "saison": [
+        "Hiver"
+      ],
+      "description": "Hellébore aux fleurs blanches qui s'épanouissent en plein hiver, parfois sous la neige. Ce n'est pas une rose.",
+      "anecdote": "Ses fleurs ne tombent pas : elles virent lentement au vert et restent sur la plante des semaines.",
+      "difficulte": 2,
+      "image": "assets/fleurs/rose-de-noel.jpg",
+      "credit": {
+        "auteur": "Dominicus Johannes Bergsma",
+        "licence": "CC BY-SA 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Bloem_van_een_kerstroos_(Helleborus_niger)_16-12-2021._(d.j.b)_02.jpg"
+      }
+    },
+    {
+      "id": "rose-tremiere",
+      "nom": "Rose trémière",
+      "nomLatin": "Alcea rosea",
+      "famille": "Malvacées",
+      "couleurs": [
+        "rose",
+        "rouge",
+        "blanc",
+        "jaune",
+        "noir"
+      ],
+      "origine": "Chine, Proche-Orient",
+      "saison": [
+        "Été"
+      ],
+      "description": "Grande plante bisannuelle dont les hampes fleuries dépassent souvent deux mètres. Elle pousse volontiers au pied des murs.",
+      "anecdote": "Ses graines se sèment toutes seules dans les fissures des trottoirs, notamment sur l'île de Ré.",
+      "difficulte": 1,
+      "image": "assets/fleurs/rose-tremiere.jpg",
+      "credit": {
+        "auteur": "George Chernilevsky",
+        "licence": "CC BY 4.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Alcea_rosea_2025_G1.jpg"
+      }
+    },
+    {
+      "id": "pavot-californie",
+      "nom": "Pavot de Californie",
+      "nomLatin": "Eschscholzia californica",
+      "famille": "Papavéracées",
+      "couleurs": [
+        "orange",
+        "jaune"
+      ],
+      "origine": "Californie",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Plante annuelle aux fleurs orange soyeuses et au feuillage bleuté finement découpé. Ses fleurs se ferment le soir.",
+      "anecdote": "C'est la fleur officielle de la Californie, célébrée chaque 6 avril.",
+      "difficulte": 2,
+      "image": "assets/fleurs/pavot-californie.jpg",
+      "credit": {
+        "auteur": "Derek Ramsey (Ram-Man)",
+        "licence": "GFDL 1.2",
+        "lien": "https://commons.wikimedia.org/wiki/File:California_Poppy_Eschscholzia_californica_%27Purple_Gleam%27_Flower.JPG"
+      }
+    },
+    {
+      "id": "pavot-bleu",
+      "nom": "Pavot bleu de l'Himalaya",
+      "nomLatin": "Meconopsis betonicifolia",
+      "famille": "Papavéracées",
+      "couleurs": [
+        "bleu"
+      ],
+      "origine": "Himalaya, Tibet",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Rare pavot aux fleurs bleu ciel et aux étamines dorées. Il exige un climat frais et humide.",
+      "anecdote": "Les jardiniers le considèrent comme l'un des « graals » de l'horticulture, tant il est difficile à cultiver.",
+      "difficulte": 3,
+      "image": "assets/fleurs/pavot-bleu.jpg",
+      "credit": {
+        "auteur": "Jerzy Strzelecki",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Meconopsis_betonicifolia_01(js).jpg"
+      }
+    },
+    {
+      "id": "reine-de-la-nuit",
+      "nom": "Reine de la nuit",
+      "nomLatin": "Selenicereus grandiflorus",
+      "famille": "Cactacées",
+      "couleurs": [
+        "blanc",
+        "jaune"
+      ],
+      "origine": "Caraïbes, Amérique centrale",
+      "saison": [
+        "Été"
+      ],
+      "description": "Cactus grimpant aux immenses fleurs blanches et parfumées qui s'ouvrent une seule nuit. Elles se fanent dès l'aube.",
+      "anecdote": "Des jardins botaniques organisent des veillées nocturnes pour voir s'ouvrir ses fleurs.",
+      "difficulte": 3,
+      "image": "assets/fleurs/reine-de-la-nuit.jpg",
+      "credit": {
+        "auteur": "Richard C. Hoyer, WINGS",
+        "licence": "CC BY 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Selenicereus_grandiflorus_Rich_Hoyer.JPG"
+      }
+    },
+    {
+      "id": "orchidee-singe",
+      "nom": "Orchidée singe",
+      "nomLatin": "Dracula simia",
+      "famille": "Orchidacées",
+      "couleurs": [
+        "rouge",
+        "blanc",
+        "brun"
+      ],
+      "origine": "Équateur, Pérou",
+      "saison": [
+        "Printemps",
+        "Été",
+        "Automne",
+        "Hiver"
+      ],
+      "description": "Orchidée des forêts de nuages dont le centre de la fleur évoque un visage de singe. Elle vit à haute altitude.",
+      "anecdote": "Son nom de genre Dracula vient des longs sépales qui rappellent des crocs, pas d'une soif de sang.",
+      "difficulte": 3,
+      "image": "assets/fleurs/orchidee-singe.jpg",
+      "credit": {
+        "auteur": "Dick Culbert",
+        "licence": "CC BY 2.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:15.Dracula_simia,_the_Monkey_Face_Orchid_(10957423336).jpg"
+      }
+    },
+    {
+      "id": "tulipier",
+      "nom": "Tulipier de Virginie",
+      "nomLatin": "Liriodendron tulipifera",
+      "famille": "Magnoliacées",
+      "couleurs": [
+        "vert",
+        "orange",
+        "jaune"
+      ],
+      "origine": "Est de l'Amérique du Nord",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Grand arbre pouvant dépasser 40 mètres, aux fleurs en forme de tulipe vert et orange. Ses feuilles ont une forme très originale.",
+      "anecdote": "Les Amérindiens creusaient des pirogues entières dans son tronc droit et léger.",
+      "difficulte": 3,
+      "image": "assets/fleurs/tulipier.jpg",
+      "credit": {
+        "auteur": "Jean-Pol GRANDMONT",
+        "licence": "CC BY 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Liriodendron_tulipifera_JPG5a.jpg"
+      }
+    },
+    {
+      "id": "puya",
+      "nom": "Reine des Andes",
+      "nomLatin": "Puya raimondii",
+      "famille": "Broméliacées",
+      "couleurs": [
+        "blanc",
+        "vert"
+      ],
+      "origine": "Andes de Bolivie et du Pérou",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Plante géante dont la hampe florale peut atteindre dix mètres et porter des milliers de fleurs. Elle pousse vers 4 000 mètres d'altitude.",
+      "anecdote": "Elle peut attendre près d'un siècle avant de fleurir une seule fois, puis elle meurt.",
+      "difficulte": 3,
+      "image": "assets/fleurs/puya.jpg",
+      "credit": {
+        "auteur": "Pepe Roque",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Puya_raimondii_h%C3%A1bito.jpg"
+      }
+    },
+    {
+      "id": "nigelle",
+      "nom": "Nigelle de Damas",
+      "nomLatin": "Nigella damascena",
+      "famille": "Renonculacées",
+      "couleurs": [
+        "bleu",
+        "blanc"
+      ],
+      "origine": "Bassin méditerranéen",
+      "saison": [
+        "Printemps",
+        "Été"
+      ],
+      "description": "Plante annuelle aux fleurs bleu pâle entourées d'un fin feuillage filiforme. Ses fruits gonflés sont décoratifs.",
+      "anecdote": "Son nom anglais love-in-a-mist, « l'amour dans la brume », vient du feuillage vaporeux qui entoure la fleur.",
+      "difficulte": 2,
+      "image": "assets/fleurs/nigelle.jpg",
+      "credit": {
+        "auteur": "JLPC",
+        "licence": "CC BY-SA 3.0",
+        "lien": "https://commons.wikimedia.org/wiki/File:Nigella_damascena_2012.jpg"
+      }
+    }
+  ]
+}
