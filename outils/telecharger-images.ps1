@@ -1,9 +1,12 @@
-﻿# Telecharge les photos des fleurs depuis Wikimedia Commons (Windows).
+# Telecharge les photos des fleurs depuis Wikimedia Commons (Windows).
 # Depuis le dossier du projet :
 #   powershell -ExecutionPolicy Bypass -File outils\telecharger-images.ps1
 # Les photos deja presentes dans assets\fleurs sont conservees.
 
 $dossier = Join-Path $PSScriptRoot '..\assets\fleurs'
+# Wikimedia exige que les scripts s'identifient avec un contact (adresse e-mail)
+$contact = Read-Host 'Ton adresse e-mail (demandee par Wikimedia pour identifier le script)'
+$agent = "RaflesiaStudentApp/1.0 (contact: $contact) PowerShell"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $images = [ordered]@{
   'rose' = 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Rosa_Precious_platinum.jpg/960px-Rosa_Precious_platinum.jpg'
@@ -115,11 +118,11 @@ foreach ($id in $images.Keys) {
   # Jusqu'a 4 essais, avec une pause de plus en plus longue si Wikimedia refuse
   for ($essai = 1; $essai -le 4 -and -not $reussi; $essai++) {
     try {
-      Invoke-WebRequest -Uri $images[$id] -OutFile $cible -UserAgent 'RaflesiaStudentApp/1.0 (projet etudiant BTS SIO)' -UseBasicParsing
+      Invoke-WebRequest -Uri $images[$id] -OutFile $cible -UserAgent $agent -UseBasicParsing
       Write-Host "ok : $id"; $ok++; $reussi = $true
     } catch {
       if (Test-Path $cible) { Remove-Item $cible }
-      $attente = 20 * $essai
+      $attente = 30 * $essai
       Write-Host "refus pour $id (essai $essai) : $($_.Exception.Message)"
       if ($essai -lt 4) { Write-Host "  pause de $attente secondes..."; Start-Sleep -Seconds $attente }
     }

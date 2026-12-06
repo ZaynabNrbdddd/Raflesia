@@ -4,13 +4,15 @@
 # Les photos deja presentes dans assets/fleurs sont conservees.
 
 cd "$(dirname "$0")/../assets/fleurs" || exit 1
+read -r -p "Ton adresse e-mail (demandee par Wikimedia pour identifier le script) : " contact
+agent="RaflesiaStudentApp/1.0 (contact: $contact) curl"
 while read -r id url; do
   [ -f "$id.jpg" ] && continue
   for essai in 1 2 3 4; do
-    code=$(curl -sSL -A "RaflesiaStudentApp/1.0 (projet etudiant BTS SIO)" -o "$id.jpg" -w "%{http_code}" "$url")
+    code=$(curl -sSL -A "$agent" -o "$id.jpg" -w "%{http_code}" "$url")
     if [ "$code" = "200" ]; then echo "ok : $id"; break; fi
     rm -f "$id.jpg"; echo "refus pour $id (essai $essai, code $code)"
-    [ "$essai" -lt 4 ] && sleep $((20 * essai))
+    [ "$essai" -lt 4 ] && sleep $((30 * essai))
   done
   sleep 4
 done <<'LISTE'
