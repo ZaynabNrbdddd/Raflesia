@@ -26,11 +26,25 @@ Le nom vient de la *Rafflesia arnoldii*, la plus grande fleur du monde, qui sert
 
 ## Fonctionnalités
 
+### L'univers : une expédition botanique
+- **Raffi**, la mascotte : une petite Rafflesia en 3D qui grandit avec le joueur, en 5 stades
+  (Graine, Pousse, Bourgeon, Éclose, Rafflesia royale) calés sur les 7 niveaux.
+- **La carte** : l'accueil est une carte où flottent 6 îles, une par grand milieu naturel
+  (Le Bocage, La Garrigue, Les Cimes, Le Jardin d'Orient, Les Nouveaux Mondes, La Jungle de
+  Sumatra). Chaque fleur appartient à une île (champ `biome`). Les îles s'ouvrent en montant de
+  niveau ; une île fermée reste grisée.
+- **Une île** : son diorama 3D que l'on fait tourner à la souris ou au doigt, ses fleurs, et les
+  modes de jeu limités à cette île.
+- **En jeu**, Raffi réagit à chaque réponse (rebond et pluie de pétales, ou il s'affaisse).
+- **Aux résultats**, Raffi fait la fête ; s'il change de stade, une scène d'évolution se joue.
+
+Note de direction artistique complète : `docs/DIRECTION_ARTISTIQUE.md`.
+
 ### Écran d'accueil
-- Titre, sous-titre et décor en vagues (SVG) aux couleurs de la charte.
 - Barre de statistiques : niveau actuel avec jauge de progression, nombre de fleurs maîtrisées,
   points, record du mode Challenge.
-- Grille des 5 modes de jeu présentés comme des étiquettes d'herbier.
+- Raffi au stade actuel, la carte des îles, puis les 5 modes « monde entier » (toutes les îles
+  ouvertes) présentés comme des étiquettes d'herbier.
 
 ### Les 5 modes
 
@@ -40,7 +54,7 @@ Le nom vient de la *Rafflesia arnoldii*, la plus grande fleur du monde, qui sert
 | **Recherche** | Un nom s'affiche, il faut retrouver la bonne photo parmi 4. |
 | **Révision** | Ne propose que les fleurs sur lesquelles le joueur s'est trompé. Un message adapté s'affiche s'il n'y en a aucune. |
 | **Challenge** | Questions en continu, la partie s'arrête à la première erreur. Le meilleur score est sauvegardé. |
-| **Encyclopédie** | Toutes les fleurs, avec recherche par nom, filtres par famille et par saison, et fiche détaillée au clic. Les fleurs jamais rencontrées restent verrouillées (grisées). |
+| **Carnet d'expédition** | Une page par île (onglets), avec recherche par nom, filtres par famille et par saison, et fiche détaillée au clic. Les fleurs jamais rencontrées restent verrouillées (grisées). |
 
 ### Règles de jeu
 - 10 questions par partie (sauf Challenge, illimité).
@@ -82,8 +96,11 @@ maîtrisées, liste des fleurs à revoir, boutons Rejouer et Accueil.
 | **JSON** | Données des 100 fleurs, chargées avec `fetch`. |
 | **localStorage** | Sauvegarde de la progression du joueur. |
 | **SVG inline** | Toutes les icônes et illustrations, dessinées à la main. |
+| **model-viewer** | Composant web de Google qui affiche les modèles 3D (GLB). Une seule balise `<script>`, sans compilation. |
+| **Meshy** | Outil de génération 3D utilisé pour créer Raffi et les îles (modèles allégés, textures 1 024 px). |
 
-Aucun framework, aucune bibliothèque, aucune étape de compilation : le projet s'ouvre tel quel.
+Aucun framework et aucune étape de compilation : le projet s'ouvre tel quel. Seul `model-viewer`
+est chargé depuis un CDN ; s'il est indisponible, une image de chaque modèle s'affiche à la place.
 
 ---
 
@@ -127,7 +144,7 @@ Google Fonts (Fraunces et Fredoka).
 
 ```
 raflesia/
-├── index.html              Page unique contenant les 5 écrans et la modale
+├── index.html              Page unique contenant les écrans et la modale
 ├── css/
 │   └── style.css           Charte graphique, composants, responsive
 ├── js/
@@ -135,18 +152,23 @@ raflesia/
 │   ├── donnees.js          Chargement du JSON, mélange, tirage sans doublon
 │   ├── jeu.js              Moteur de quiz commun aux 4 modes de jeu
 │   ├── progression.js      Points, niveaux, maîtrise, révision, record (localStorage)
-│   ├── encyclopedie.js     Grille, recherche, filtres, fiches détaillées
+│   ├── univers.js          Les îles, les stades de Raffi, l'affichage 3D et les réactions
+│   ├── carte.js            Accueil en carte d'expédition et écran d'une île
+│   ├── encyclopedie.js     Carnet d'expédition : pages par île, recherche, filtres, fiches
 │   ├── modale.js           Fenêtre modale et confirmation personnalisée
 │   └── icones.js           Icônes SVG et illustration de remplacement
 ├── data/
 │   └── fleurs.json         Les 100 fleurs
 ├── assets/
 │   ├── fleurs/             Une photo par fleur, nommée par son identifiant (rose.jpg...)
+│   ├── 3d/                 Raffi (5 stades) et les 6 îles : modèle .glb + image .webp
 │   ├── fonts/              Polices Matcha Cih et Super Mindset
 │   └── favicon.svg
 ├── outils/
 │   ├── telecharger-images.ps1   Télécharge les photos depuis Wikimedia Commons (Windows)
 │   └── telecharger-images.sh    Même script pour macOS / Linux
+├── docs/
+│   └── DIRECTION_ARTISTIQUE.md  Note de direction artistique de l'univers
 ├── IMAGES_A_AJOUTER.md     Photos restant à télécharger (supprimé une fois complet)
 ├── README.md
 └── .gitignore
@@ -162,6 +184,7 @@ raflesia/
   "famille": "Rafflésiacées",
   "couleurs": ["rouge", "blanc"],
   "origine": "Sumatra et Bornéo",
+  "biome": "jungle",
   "saison": ["Hiver", "Printemps", "Été", "Automne"],
   "description": "La plus grande fleur du monde...",
   "anecdote": "Parasite d'une liane, elle dégage une odeur...",
@@ -196,6 +219,21 @@ deux fonctions de rappel (`allerA` et `afficherResultats`), ce qui limite les d�
 4. `terminerPartie()` rassemble le bilan et le transmet à l'écran de résultats.
 
 Un seul objet `partie` contient tout l'état de la partie en cours, ce qui le rend facile à suivre.
+`demarrerPartie(mode, biome)` reçoit en plus l'île choisie : le « terrain » de la partie est alors
+limité aux fleurs de cette île (ou à toutes les îles ouvertes si `biome` vaut `null`), et les
+distracteurs sont tirés sur la même île.
+
+### L'univers 3D (`univers.js`, `carte.js`)
+- Les îles et les stades de Raffi sont décrits dans deux tableaux (`ILES`, `STADES`) : ajouter
+  une île revient à ajouter une ligne.
+- `creerModele()` fabrique un `<model-viewer>` contenant une `<img slot="poster">`. Cette image
+  s'affiche pendant le chargement ; et si le composant n'est pas chargé, le navigateur ignore la
+  balise inconnue et montre simplement l'image : la page ne casse jamais.
+- Les réactions de Raffi sont des animations CSS : `faireReagir()` ajoute une classe
+  (`raffi--joie`, `raffi--tristesse`) puis la retire pour pouvoir la rejouer. Les pétales sont de
+  petits SVG créés en JavaScript et supprimés à la fin de leur animation.
+- Sur la carte, les îles sont de simples images (légères) ; la vraie 3D n'apparaît qu'en entrant
+  sur une île.
 
 ### Sauvegarde (`progression.js`)
 Toute la progression tient dans un objet sérialisé en JSON sous la clé `raflesia-progression` :
@@ -262,5 +300,7 @@ le joueur repart simplement de zéro, sans plantage.
   public). L'auteur et la licence de chaque photo sont indiqués dans l'application, sur chaque
   fiche et dans l'écran « Crédits des images ».
 - **Icônes et illustrations** : dessinées en SVG pour Raflesia.
+- **Modèles 3D** (Raffi et les îles) : générés avec Meshy pour Raflesia, affichés avec
+  model-viewer (Google, licence Apache 2.0).
 - **Polices** : Matcha Cih et Super Mindset ; polices de secours Fraunces, Fredoka et Nunito
   (Google Fonts, licence SIL Open Font License).

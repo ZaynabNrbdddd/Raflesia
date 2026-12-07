@@ -1,14 +1,16 @@
 /* =========================================================
    encyclopedie.js
-   Grille de toutes les fleurs, recherche, filtres et fiche
-   détaillée. Les fleurs jamais rencontrées en jeu restent
-   verrouillées (grisées) jusqu'à leur première apparition.
+   Le carnet d'expédition : une page par île, recherche,
+   filtres et fiche détaillée. Les fleurs jamais rencontrées
+   en jeu restent verrouillées (grisées) jusqu'à leur
+   première apparition.
    ========================================================= */
 
 import { valeursDistinctes, echapper } from './donnees.js';
 import { icone, creerVisuelFleur } from './icones.js';
 import { ouvrirModale } from './modale.js';
 import * as progression from './progression.js';
+import { ILES, trouverIle, ileDebloquee, niveauRequisNom, imageIle } from './univers.js';
 
 const ORDRE_SAISONS = ['Printemps', 'Été', 'Automne', 'Hiver'];
 
@@ -19,11 +21,14 @@ const dom = {
   famille: document.getElementById('filtre-famille'),
   saison: document.getElementById('filtre-saison'),
   decouvertes: document.getElementById('filtre-decouvertes'),
+  onglets: document.getElementById('carnet-onglets'),
+  page: document.getElementById('carnet-page'),
   compteur: document.getElementById('encyclo-decouvertes'),
   total: document.getElementById('encyclo-total')
 };
 
 let fleurs = [];
+let ileChoisie = '';  // page du carnet affichée ('' = toutes les îles)
 
 export function initEncyclopedie(listeFleurs) {
   fleurs = [...listeFleurs].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
@@ -42,11 +47,58 @@ export function initEncyclopedie(listeFleurs) {
   // Un seul écouteur pour toute la grille (délégation d'événements)
   dom.grille.addEventListener('click', (e) => {
     const carte = e.target.closest('.carte-fleur');
-    if (!carte) return;
-    const fleur = fleurs.find((f) => f.id === carte.dataset.id);
-    if (progression.estDecouverte(fleur.id)) ouvrirFiche(fleur);
-    else ouvrirFicheVerrouillee(fleur);
+    if (carte) ouvrirFleur(fleurs.find((f) => f.id === carte.dataset.id));
   });
+
+  // Onglets : une page par île
+  dom.onglets.addEventListener('click', (e) => {
+    const onglet = e.target.closest('[data-page]');
+    if (!onglet) return;
+    ileChoisie = onglet.dataset.page;
+    afficherEncyclopedie();
+  });
+}
+
+/** Ouvre le carnet directement sur la page d'une île (depuis l'écran île). */
+export function choisirPageCarnet(idIle = '') {
+  ileChoisie = idIle;
+}
+
+/** Clic sur une fleur : fiche complète si découverte, sinon un indice. */
+export function ouvrirFleur(fleur) {
+  if (progression.estDecouverte(fleur.id)) ouvrirFiche(fleur);
+  else ouvrirFicheVerrouillee(fleur);
+}
+
+/** Onglets des pages, avec le nombre de fleurs découvertes par île. */
+function afficherOnglets() {
+  const onglet = (id, texte, detail, fermee = false) => `
+    <button class="onglet ${ileChoisie === id ? 'onglet--actif' : ''} ${fermee ? 'onglet--fermee' : ''}"
+      role="tab" aria-selected="${ileChoisie === id}" data-page="${id}">
+      ${fermee ? icone('cadenas') : ''}<span>${echapper(texte)}</span><small>${detail}</small>
+    </button>`;
+
+  const decouvertesDe = (liste) => liste.filter((f) => progression.estDecouverte(f.id)).length;
+  let html = onglet('', 'Toutes les îles', `${decouvertesDe(fleurs)} / ${fleurs.length}`);
+  ILES.forEach((ile) => {
+    const liste = fleurs.filter((f) => f.biome === ile.id);
+    html += onglet(ile.id, ile.nom, `${decouvertesDe(liste)} / ${liste.length}`, !ileDebloquee(ile));
+  });
+  dom.onglets.innerHTML = html;
+
+  // En-tête de page : l'île, son milieu et sa description
+  const ile = trouverIle(ileChoisie);
+  dom.page.hidden = !ile;
+  if (ile) {
+    dom.page.innerHTML = `
+      <img class="carnet__page-image" src="${imageIle(ile)}" alt="">
+      <div>
+        <p class="page__surtitre">${echapper(ile.milieu)}</p>
+        <h3>${echapper(ile.nom)}</h3>
+        <p>${echapper(ile.description)}</p>
+        ${ileDebloquee(ile) ? '' : `<p class="carnet__page-fermee">${icone('cadenas')} Île fermée : elle s'ouvre au niveau ${echapper(niveauRequisNom(ile))}.</p>`}
+      </div>`;
+  }
 }
 
 /** Retire accents et majuscules pour une recherche plus tolérante. */
@@ -58,6 +110,7 @@ function correspondAuxFiltres(fleur) {
   const decouverte = progression.estDecouverte(fleur.id);
   const texte = normaliser(dom.recherche.value);
 
+  if (ileChoisie && fleur.biome !== ileChoisie) return false;
   if (dom.decouvertes.checked && !decouverte) return false;
   if (dom.famille.value && fleur.famille !== dom.famille.value) return false;
   if (dom.saison.value && !fleur.saison.includes(dom.saison.value)) return false;
@@ -72,6 +125,7 @@ function correspondAuxFiltres(fleur) {
 
 /** Affiche (ou réaffiche) la grille selon les filtres actifs. */
 export function afficherEncyclopedie() {
+  afficherOnglets();
   const nbDecouvertes = fleurs.filter((f) => progression.estDecouverte(f.id)).length;
   dom.compteur.textContent = nbDecouvertes;
   dom.total.textContent = fleurs.length;
@@ -83,10 +137,11 @@ export function afficherEncyclopedie() {
   dom.grille.innerHTML = '';
   dom.vide.hidden = visibles.length > 0;
 
-  visibles.forEach((fleur) => dom.grille.appendChild(creerCarte(fleur)));
+  visibles.forEach((fleur) => dom.grille.appendChild(creerCarteFleur(fleur)));
 }
 
-function creerCarte(fleur) {
+/** Carte d'une fleur dans une grille (carnet ou écran île). */
+export function creerCarteFleur(fleur) {
   const decouverte = progression.estDecouverte(fleur.id);
   const carte = document.createElement('button');
   carte.className = `carte-fleur ${decouverte ? '' : 'carte-fleur--verrouillee'}`;
@@ -142,6 +197,7 @@ function ouvrirFiche(fleur) {
 
         <ul class="fiche__infos">
           <li>${icone('globe')}<span><small>Origine</small>${echapper(fleur.origine)}</span></li>
+          <li>${icone('feuille')}<span><small>Île de l'expédition</small>${echapper(trouverIle(fleur.biome).nom)}</span></li>
           <li>${icone('soleil')}<span><small>Floraison</small>${echapper(fleur.saison.join(', '))}</span></li>
           <li>${icone('palette')}<span><small>Couleurs</small>${echapper(fleur.couleurs.join(', '))}</span></li>
           <li>${icone('niveau')}<span><small>Difficulté</small>${difficulteTexte(fleur.difficulte)}</span></li>
@@ -164,11 +220,13 @@ function ouvrirFiche(fleur) {
 
 /** Petite fenêtre pour une fleur encore verrouillée, avec un indice. */
 function ouvrirFicheVerrouillee(fleur) {
+  const ile = trouverIle(fleur.biome);
   ouvrirModale(`
     <div class="confirmation">
       <span class="confirmation__icone confirmation__icone--olive">${icone('cadenas')}</span>
       <h3>Fleur pas encore découverte</h3>
-      <p>Rencontre-la au cours d'une partie pour débloquer sa fiche.</p>
+      <p>Rencontre-la au cours d'une partie sur <strong>${echapper(ile.nom)}</strong> pour débloquer sa fiche.</p>
       <p class="indice"><strong>Indice :</strong> famille des ${echapper(fleur.famille)}, originaire de : ${echapper(fleur.origine)}.</p>
+      ${ileDebloquee(ile) ? '' : `<p class="indice">${icone('cadenas')} Cette île s'ouvre au niveau ${echapper(niveauRequisNom(ile))}.</p>`}
     </div>`, 'modale__contenu--etroit');
 }

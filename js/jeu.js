@@ -8,6 +8,7 @@ import { melanger, tirerAuHasard, echapper } from './donnees.js';
 import { icone, hydraterIcones, creerVisuelFleur } from './icones.js';
 import * as progression from './progression.js';
 import { demanderConfirmation } from './modale.js';
+import { trouverIle, ilesDebloquees, placerRaffi, stadePour, faireReagir } from './univers.js';
 
 const NB_QUESTIONS = 10;
 const NB_VIES = 3;
@@ -26,9 +27,15 @@ export const MODES = {
   challenge: { titre: 'Challenge', type: 'mixte', questions: Infinity, vies: 1 }
 };
 
+// Petites phrases de Raffi après chaque réponse
+const PHRASES_JOIE = ['Bien vu !', 'Exact !', 'Bravo !', 'Quel coup d\'œil !', 'On continue !'];
+const PHRASES_TRISTESSE = ['Oups...', 'Presque !', 'On la retiendra !', 'Pas grave, on apprend !'];
+
 // Éléments du DOM utilisés par le jeu
 const dom = {
   modeNom: document.getElementById('jeu-mode-nom'),
+  ile: document.getElementById('jeu-ile'),
+  raffi: document.getElementById('jeu-raffi'),
   compteur: document.getElementById('jeu-compteur'),
   vies: document.getElementById('jeu-vies'),
   points: document.getElementById('jeu-points'),
@@ -59,31 +66,48 @@ export function initJeu(fleurs, fonctions) {
 }
 
 /**
+ * Terrain de jeu : les fleurs d'une île, ou (biome = null) celles
+ * de toutes les îles déjà ouvertes par le joueur.
+ */
+function fleursDuTerrain(biome) {
+  if (biome) return toutesLesFleurs.filter((f) => f.biome === biome);
+  const ouvertes = ilesDebloquees();
+  return toutesLesFleurs.filter((f) => ouvertes.includes(f.biome));
+}
+
+/**
  * Prépare la liste des fleurs à interroger selon le mode.
  * Les fleurs pas encore maîtrisées passent en priorité.
  */
-function preparerFile(mode) {
+function preparerFile(mode, terrain) {
   if (mode === 'revision') {
     const ids = progression.getIdsAReviser();
-    return melanger(toutesLesFleurs.filter((f) => ids.includes(f.id)));
+    return melanger(terrain.filter((f) => ids.includes(f.id)));
   }
   // sort() est stable : l'ordre aléatoire est conservé à l'intérieur des deux groupes
-  return melanger(toutesLesFleurs)
+  return melanger(terrain)
     .sort((a, b) => progression.estMaitrisee(a.id) - progression.estMaitrisee(b.id));
 }
 
-/** Nombre de fleurs disponibles pour la révision (utilisé par l'accueil). */
-export function nombreAReviser() {
-  return progression.getIdsAReviser().filter((id) => toutesLesFleurs.some((f) => f.id === id)).length;
+/** Nombre de fleurs à réviser, pour une île ou pour toutes les îles ouvertes. */
+export function nombreAReviser(biome = null) {
+  const ids = progression.getIdsAReviser();
+  return fleursDuTerrain(biome).filter((f) => ids.includes(f.id)).length;
 }
 
-/** Lance une nouvelle partie dans le mode demandé. */
-export function demarrerPartie(mode) {
+/**
+ * Lance une nouvelle partie dans le mode demandé.
+ * biome : identifiant d'une île, ou null pour le monde entier.
+ */
+export function demarrerPartie(mode, biome = null) {
   const config = MODES[mode];
-  const file = preparerFile(mode);
+  const terrain = fleursDuTerrain(biome);
+  const file = preparerFile(mode, terrain);
 
   partie = {
     mode,
+    biome,
+    terrain,
     config,
     file,
     total: Math.min(config.questions, file.length), // Infinity pour le Challenge
@@ -100,6 +124,10 @@ export function demarrerPartie(mode) {
   };
 
   dom.modeNom.textContent = config.titre;
+  dom.ile.textContent = biome ? trouverIle(biome).nom : 'Monde entier';
+  placerRaffi(dom.raffi, stadePour());
+  dom.raffi.classList.remove('raffi--joie', 'raffi--tristesse');
+  dom.raffi.querySelector('.raffi__bulle').hidden = true;
   afficherVies();
   dom.points.textContent = '0';
   rappels.allerA('jeu');
@@ -121,7 +149,7 @@ function questionSuivante() {
 
   // Challenge : quand toutes les fleurs sont passées, on remélange
   if (partie.mode === 'challenge' && partie.numero >= partie.file.length) {
-    partie.file = partie.file.concat(melanger(toutesLesFleurs));
+    partie.file = partie.file.concat(melanger(partie.terrain));
   }
 
   const fleur = partie.file[partie.numero];
@@ -132,8 +160,10 @@ function questionSuivante() {
   let type = partie.config.type;
   if (type === 'mixte') type = Math.random() < 0.5 ? 'image' : 'nom';
 
-  // 3 distracteurs tirés au hasard, différents de la bonne réponse et entre eux
-  const distracteurs = tirerAuHasard(toutesLesFleurs, NB_PROPOSITIONS - 1, [fleur.id]);
+  // 3 distracteurs tirés au hasard, différents de la bonne réponse et entre eux,
+  // pris sur la même île quand c'est possible (les questions restent cohérentes)
+  const reserve = partie.terrain.length >= NB_PROPOSITIONS ? partie.terrain : toutesLesFleurs;
+  const distracteurs = tirerAuHasard(reserve, NB_PROPOSITIONS - 1, [fleur.id]);
   const propositions = melanger([fleur, ...distracteurs]);
 
   partie.question = { fleur, type, propositions };
@@ -241,6 +271,10 @@ function repondre(idChoisi) {
   dom.points.textContent = partie.points;
   afficherVies();
   afficherRetour(estCorrecte, fleur, bilan);
+
+  // Raffi réagit : rebond et pétales, ou il s'affaisse un instant
+  const phrases = estCorrecte ? PHRASES_JOIE : PHRASES_TRISTESSE;
+  faireReagir(dom.raffi, estCorrecte ? 'joie' : 'tristesse', phrases[Math.floor(Math.random() * phrases.length)]);
 }
 
 function afficherRetour(estCorrecte, fleur, bilan) {
@@ -279,6 +313,7 @@ function terminerPartie() {
   const niveau = progression.niveauPour();
   const resultat = {
     mode: p.mode,
+    biome: p.biome,
     titreMode: p.config.titre,
     bonnes: p.bonnes,
     mauvaises: p.mauvaises,
@@ -288,6 +323,8 @@ function terminerPartie() {
     erreurs: p.erreurs,
     maitrisees: p.maitrisees,
     nouveauNiveau: niveau.index > p.niveauDepart ? niveau.actuel.nom : null,
+    niveauDepart: p.niveauDepart,
+    niveauFin: niveau.index,
     nouveauRecord: p.mode === 'challenge' ? progression.enregistrerChallenge(p.bonnes) : false,
     record: progression.getRecordChallenge()
   };
@@ -301,9 +338,11 @@ async function quitter() {
     message: 'Les réponses déjà données restent comptées dans ta progression.',
     texteConfirmer: 'Quitter'
   });
-  if (confirme) {
+  if (confirme && partie) {
+    // Retour sur l'île si la partie s'y déroulait, sinon sur la carte
+    const destination = partie.biome ? 'ile' : 'accueil';
     partie = null;
-    rappels.allerA('accueil');
+    rappels.allerA(destination);
   }
 }
 

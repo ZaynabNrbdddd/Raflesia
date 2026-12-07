@@ -13,6 +13,10 @@
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- model-viewer : composant web de Google pour afficher les modèles 3D (GLB).
+       Une seule balise, pas de compilation. Sans lui, les images de secours s'affichent. -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
 
@@ -62,22 +66,60 @@
     </header>
 
     <div class="accueil">
-      <div class="accueil__titre">
-        <span class="accueil__embleme" data-icone="rafflesia"></span>
-        <h1 id="titre-app">Raflesia</h1>
-        <p class="accueil__sous-titre">Exploration botanique</p>
-        <p class="accueil__intro">
-          Observe, compare, retiens. Chaque bonne réponse fait pousser ta collection,
-          de la simple graine jusqu'au titre d'Explorateur de la Rafflesia.
-        </p>
+      <div class="accueil__haut">
+        <div class="accueil__titre">
+          <p class="accueil__sous-titre">Exploration botanique</p>
+          <h1 id="titre-app">Raflesia</h1>
+          <p class="accueil__intro">
+            Voyage d'île en île avec Raffi et apprends à reconnaître les fleurs du monde.
+            Chaque bonne réponse le fait grandir et ouvre de nouvelles terres.
+          </p>
+        </div>
+
+        <!-- Raffi, la mascotte : son modèle 3D est ajouté par carte.js selon le niveau -->
+        <aside class="compagnon carte-feston" aria-label="Raffi, ton compagnon">
+          <div id="raffi-accueil" class="raffi raffi--accueil"></div>
+          <div class="compagnon__texte">
+            <span class="compagnon__label">Ton compagnon</span>
+            <strong class="compagnon__nom">Raffi <span id="raffi-stade">Graine</span></strong>
+            <span id="raffi-prochain" class="compagnon__detail"></span>
+          </div>
+        </aside>
       </div>
 
-      <!-- Grille des 5 modes : chaque carte porte son mode dans data-mode -->
+      <!-- Carte de l'expédition : les îles sont générées par carte.js -->
+      <section class="carte-monde" aria-labelledby="titre-carte">
+        <div class="carte-monde__entete">
+          <h2 id="titre-carte">La carte de l'expédition</h2>
+          <p><strong id="carte-ouvertes">2</strong> îles ouvertes sur 6. Choisis une île pour l'explorer.</p>
+        </div>
+        <div class="carte-monde__ocean">
+          <svg class="carte-monde__route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path id="carte-route" d=""/>
+          </svg>
+          <!-- Rose des vents dessinée à la main -->
+          <svg class="carte-monde__rose" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="27" fill="none" stroke="#4F5324" stroke-width="1.6" stroke-dasharray="3 4"/>
+            <path d="M40 6 L46 36 L40 40 L34 36 Z" fill="#C85555" stroke="#4F5324" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M40 74 L34 44 L40 40 L46 44 Z" fill="#F4F3EE" stroke="#4F5324" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M6 40 L36 34 L40 40 L36 46 Z M74 40 L44 46 L40 40 L44 34 Z" fill="#EAA624" stroke="#4F5324" stroke-width="1.6" stroke-linejoin="round"/>
+            <text x="40" y="5" text-anchor="middle" font-size="9" font-weight="700" fill="#4F5324" dy="-1">N</text>
+          </svg>
+          <div id="carte-iles" class="carte-monde__iles"></div>
+        </div>
+      </section>
+
+      <div class="accueil__section">
+        <h2>Explorer le monde entier</h2>
+        <p>Ces parties mélangent les fleurs de toutes tes îles ouvertes.</p>
+      </div>
+
+      <!-- Grille des 5 modes (monde entier) : chaque carte porte son mode dans data-mode -->
       <nav class="grille-modes" aria-label="Modes de jeu">
         <button class="carte-mode carte-feston" data-mode="observation">
           <span class="carte-mode__icone" data-icone="oeil"></span>
           <span class="carte-mode__nom">Observation</span>
-          <span class="carte-mode__desc">Une photo, quatre noms. Lequel est le bon ?</span>
+          <span class="carte-mode__desc">Une photo, quatre noms. Lequel est le bon&nbsp;?</span>
         </button>
         <button class="carte-mode carte-feston" data-mode="recherche">
           <span class="carte-mode__icone" data-icone="loupe"></span>
@@ -93,12 +135,12 @@
         <button class="carte-mode carte-feston" data-mode="challenge">
           <span class="carte-mode__icone" data-icone="eclair"></span>
           <span class="carte-mode__nom">Challenge</span>
-          <span class="carte-mode__desc">Une seule erreur et c'est fini. Jusqu'où iras-tu ?</span>
+          <span class="carte-mode__desc">Une seule erreur et c'est fini. Jusqu'où iras-tu&nbsp;?</span>
         </button>
         <button class="carte-mode carte-feston" data-mode="encyclopedie">
           <span class="carte-mode__icone" data-icone="livre"></span>
-          <span class="carte-mode__nom">Encyclopédie</span>
-          <span class="carte-mode__desc">Toutes les fleurs découvertes, avec leurs fiches.</span>
+          <span class="carte-mode__nom">Carnet</span>
+          <span class="carte-mode__desc">Ton carnet d'expédition&nbsp;: une page par île.</span>
         </button>
       </nav>
 
@@ -119,6 +161,48 @@
     </svg>
   </section>
 
+  <!-- ===================== ÉCRAN ÎLE ===================== -->
+  <section id="ecran-ile" class="ecran">
+    <header class="page__entete">
+      <button class="bouton-icone" data-aller="accueil" aria-label="Retour à la carte">
+        <span data-icone="retour"></span>
+      </button>
+      <div>
+        <p id="ile-milieu" class="page__surtitre"></p>
+        <h2 id="ile-nom">Île</h2>
+      </div>
+    </header>
+
+    <div class="ile">
+      <!-- Le diorama 3D de l'île (model-viewer), ajouté par carte.js -->
+      <div id="ile-scene" class="ile__scene">
+        <p class="ile__aide"><span data-icone="boucle"></span> Fais tourner l'île avec la souris ou le doigt</p>
+      </div>
+
+      <div class="ile__panneau carte-feston">
+        <p id="ile-description" class="ile__description"></p>
+        <ul class="ile__chiffres">
+          <li><strong id="ile-decouvertes">0</strong><span>découvertes</span></li>
+          <li><strong id="ile-maitrisees">0</strong><span>maîtrisées</span></li>
+          <li><strong id="ile-total">0</strong><span>fleurs sur l'île</span></li>
+        </ul>
+        <div class="jauge jauge--ile"><div id="ile-jauge" class="jauge__remplissage"></div></div>
+
+        <h3>Jouer sur cette île</h3>
+        <div class="ile__modes">
+          <button class="bouton-mode" data-mode-ile="observation"><span data-icone="oeil"></span>Observation</button>
+          <button class="bouton-mode" data-mode-ile="recherche"><span data-icone="loupe"></span>Recherche</button>
+          <button class="bouton-mode" data-mode-ile="revision"><span data-icone="boucle"></span>Révision<span id="ile-badge-revision" class="bouton-mode__badge" hidden>0</span></button>
+          <button class="bouton-mode" data-mode-ile="challenge"><span data-icone="eclair"></span>Challenge</button>
+        </div>
+        <button id="btn-carnet-ile" class="lien-discret"><span data-icone="livre"></span> Ouvrir la page de l'île dans le carnet</button>
+      </div>
+    </div>
+
+    <h3 class="ile__titre-fleurs">Les fleurs de l'île</h3>
+    <div id="ile-fleurs" class="grille-fleurs"></div>
+  </section>
+
   <!-- ===================== ÉCRAN 2 : JEU ===================== -->
   <section id="ecran-jeu" class="ecran" aria-live="polite">
     <header class="jeu__entete">
@@ -127,7 +211,7 @@
       </button>
       <div class="jeu__mode">
         <span id="jeu-mode-nom" class="jeu__mode-nom">Observation</span>
-        <span id="jeu-compteur" class="jeu__compteur">Question 1 / 10</span>
+        <span class="jeu__compteur"><span id="jeu-ile">Monde entier</span>, <span id="jeu-compteur">Question 1 / 10</span></span>
       </div>
       <div id="jeu-vies" class="jeu__vies" aria-label="Vies restantes"></div>
       <div class="jeu__score">
@@ -137,6 +221,11 @@
     </header>
 
     <div class="jeu__progression"><div id="jeu-barre" class="jeu__progression-barre"></div></div>
+
+    <!-- Raffi accompagne la partie et réagit à chaque réponse -->
+    <aside id="jeu-raffi" class="raffi raffi--jeu" aria-hidden="true">
+      <p class="raffi__bulle" hidden></p>
+    </aside>
 
     <main class="jeu__zone">
       <div id="jeu-question" class="jeu__question carte-feston"></div>
@@ -160,7 +249,9 @@
   <!-- ===================== ÉCRAN 3 : RÉSULTATS ===================== -->
   <section id="ecran-resultats" class="ecran">
     <div class="resultats carte-feston">
-      <span id="resultats-icone" class="resultats__icone"></span>
+      <!-- Raffi fait la fête ; s'il change de stade, scène d'évolution -->
+      <div id="resultats-raffi" class="raffi raffi--resultats" aria-hidden="true"></div>
+      <p id="resultats-evolution" class="resultats__evolution" hidden></p>
       <h2 id="resultats-titre">Partie terminée</h2>
       <p id="resultats-sous-titre" class="resultats__sous-titre"></p>
 
@@ -184,22 +275,26 @@
 
       <div class="resultats__actions">
         <button id="btn-rejouer" class="bouton bouton--principal"><span data-icone="boucle"></span> Rejouer</button>
-        <button class="bouton bouton--secondaire" data-aller="accueil"><span data-icone="maison"></span> Accueil</button>
+        <button id="btn-retour-resultats" class="bouton bouton--secondaire"><span data-icone="maison"></span> <span id="btn-retour-texte">Carte</span></button>
       </div>
     </div>
   </section>
 
   <!-- ===================== ÉCRAN 4 : ENCYCLOPÉDIE ===================== -->
-  <section id="ecran-encyclopedie" class="ecran">
+  <section id="ecran-encyclopedie" class="ecran" aria-label="Carnet d'expédition">
     <header class="page__entete">
       <button class="bouton-icone" data-aller="accueil" aria-label="Retour à l'accueil">
         <span data-icone="retour"></span>
       </button>
       <div>
-        <h2>Encyclopédie</h2>
+        <h2>Carnet d'expédition</h2>
         <p class="page__sous-titre"><strong id="encyclo-decouvertes">0</strong> fleurs découvertes sur <span id="encyclo-total">0</span></p>
       </div>
     </header>
+
+    <!-- Une page par île : onglets générés par encyclopedie.js -->
+    <div id="carnet-onglets" class="onglets" role="tablist" aria-label="Pages du carnet"></div>
+    <div id="carnet-page" class="carnet__page" hidden></div>
 
     <div class="filtres">
       <label class="champ champ--recherche">
@@ -247,6 +342,7 @@
       </table>
       <p class="credits__note">
         Polices : Matcha Cih et Super Mindset. Icônes et illustrations : dessinées en SVG pour Raflesia.
+        Modèles 3D de Raffi et des îles : générés avec Meshy pour Raflesia, affichés avec model-viewer (Google, licence Apache 2.0).
       </p>
     </div>
   </section>

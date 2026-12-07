@@ -12,6 +12,7 @@
         "jaune"
       ],
       "origine": "Asie, Europe, cultivée partout",
+      "biome": "bocage",
       "saison": [
         "Printemps",
         "Été",
@@ -40,6 +41,7 @@
         "blanc"
       ],
       "origine": "Asie centrale, Turquie",
+      "biome": "garrigue",
       "saison": [
         "Printemps"
       ],
@@ -63,6 +65,7 @@
         "brun"
       ],
       "origine": "Amérique du Nord",
+      "biome": "ameriques",
       "saison": [
         "Été"
       ],
@@ -86,6 +89,7 @@
         "noir"
       ],
       "origine": "Europe, Afrique du Nord, Asie",
+      "biome": "bocage",
       "saison": [
         "Printemps",
         "Été"
@@ -110,6 +114,7 @@
         "bleu"
       ],
       "origine": "Bassin méditerranéen",
+      "biome": "garrigue",
       "saison": [
         "Été"
       ],
@@ -133,6 +138,7 @@
         "jaune"
       ],
       "origine": "Europe, Asie tempérée",
+      "biome": "bocage",
       "saison": [
         "Printemps",
         "Été"
@@ -158,6 +164,7 @@
         "violet"
       ],
       "origine": "Asie du Sud-Est",
+      "biome": "jungle",
       "saison": [
         "Hiver",
         "Printemps"
@@ -182,6 +189,7 @@
         "blanc"
       ],
       "origine": "Asie du Sud et de l'Est",
+      "biome": "orient",
       "saison": [
         "Été"
       ],
@@ -205,6 +213,7 @@
         "blanc"
       ],
       "origine": "Sumatra et Bornéo",
+      "biome": "jungle",
       "saison": [
         "Hiver",
         "Printemps",
@@ -231,6 +240,7 @@
         "argenté"
       ],
       "origine": "Alpes, montagnes d'Europe",
+      "biome": "cimes",
       "saison": [
         "Été"
       ],
@@ -254,6 +264,7 @@
         "crème"
       ],
       "origine": "Afrique du Sud",
+      "biome": "jungle",
       "saison": [
         "Hiver",
         "Printemps"
@@ -278,6 +289,7 @@
         "bleu"
       ],
       "origine": "Afrique du Sud",
+      "biome": "jungle",
       "saison": [
         "Hiver",
         "Printemps"
@@ -304,6 +316,7 @@
         "orange"
       ],
       "origine": "Asie tropicale",
+      "biome": "jungle",
       "saison": [
         "Été",
         "Automne"
@@ -329,6 +342,7 @@
         "rouge"
       ],
       "origine": "Chine, Sibérie",
+      "biome": "orient",
       "saison": [
         "Printemps"
       ],
@@ -354,6 +368,7 @@
         "blanc"
       ],
       "origine": "Europe du Sud",
+      "biome": "garrigue",
       "saison": [
         "Printemps"
       ],
@@ -377,6 +392,7 @@
         "crème"
       ],
       "origine": "Sud-est des États-Unis",
+      "biome": "ameriques",
       "saison": [
         "Été"
       ],
@@ -400,6 +416,7 @@
         "blanc"
       ],
       "origine": "Japon, Chine, Corée",
+      "biome": "orient",
       "saison": [
         "Printemps"
       ],
@@ -425,6 +442,7 @@
         "violet"
       ],
       "origine": "Turquie, Proche-Orient",
+      "biome": "garrigue",
       "saison": [
         "Printemps"
       ],
@@ -449,6 +467,7 @@
         "violet"
       ],
       "origine": "Brésil, Argentine",
+      "biome": "ameriques",
       "saison": [
         "Été",
         "Automne"
@@ -474,6 +493,7 @@
         "jaune"
       ],
       "origine": "Sumatra",
+      "biome": "jungle",
       "saison": [
         "Été"
       ],
@@ -496,6 +516,7 @@
         "blanc"
       ],
       "origine": "Europe, Asie",
+      "biome": "bocage",
       "saison": [
         "Printemps"
       ],
@@ -518,6 +539,7 @@
         "jaune"
       ],
       "origine": "Europe de l'Ouest",
+      "biome": "bocage",
       "saison": [
         "Printemps"
       ],
@@ -541,6 +563,7 @@
         "vert"
       ],
       "origine": "Europe",
+      "biome": "bocage",
       "saison": [
         "Hiver"
       ],
@@ -564,6 +587,7 @@
         "blanc"
       ],
       "origine": "Montagnes d'Europe",
+      "biome": "cimes",
       "saison": [
         "Hiver",
         "Printemps"
@@ -587,6 +611,7 @@
         "bleu"
       ],
       "origine": "Europe, Proche-Orient",
+      "biome": "bocage",
       "saison": [
         "Printemps",
         "Été"
@@ -610,6 +635,7 @@
         "jaune"
       ],
       "origine": "Europe, Asie",
+      "biome": "bocage",
       "saison": [
         "Printemps",
         "Été"
@@ -635,6 +661,7 @@
         "jaune"
       ],
       "origine": "Europe",
+      "biome": "bocage",
       "saison": [
         "Printemps",
         "Été",
@@ -661,6 +688,7 @@
         "blanc"
       ],
       "origine": "Europe, Afrique du Nord",
+      "biome": "bocage",
       "saison": [
         "Hiver",
         "Printemps"
@@ -687,6 +715,7 @@
         "bleu"
       ],
       "origine": "Hybride horticole européen",
+      "biome": "bocage",
       "saison": [
         "Hiver",
         "Printemps"
@@ -710,6 +739,7 @@
         "jaune pâle"
       ],
       "origine": "Europe",
+      "biome": "bocage",
       "saison": [
         "Hiver",
         "Printemps"
@@ -734,6 +764,7 @@
         "jaune"
       ],
       "origine": "Europe",
+      "biome": "bocage",
       "saison": [
         "Printemps"
       ],
@@ -758,6 +789,7 @@
         "violet"
       ],
       "origine": "Balkans",
+      "biome": "garrigue",
       "saison": [
         "Printemps"
       ],
@@ -781,6 +813,7 @@
         "blanc"
       ],
       "origine": "Chine",
+      "biome": "orient",
       "saison": [
         "Printemps"
       ],
@@ -805,6 +838,7 @@
         "blanc"
       ],
       "origine": "Japon, Chine, Corée",
+      "biome": "orient",
       "saison": [
         "Hiver",
         "Printemps"
@@ -829,6 +863,7 @@
         "rose"
       ],
       "origine": "Caucase, péninsule Ibérique",
+      "biome": "cimes",
       "saison": [
         "Printemps"
       ],
@@ -853,6 +888,7 @@
         "blanc"
       ],
       "origine": "Japon",
+      "biome": "orient",
       "saison": [
         "Été"
       ],
@@ -875,6 +911,7 @@
         "blanc"
       ],
       "origine": "Balkans, Proche-Orient",
+      "biome": "garrigue",
       "saison": [
         "Été"
       ],
@@ -898,6 +935,7 @@
         "noir"
       ],
       "origine": "Chine, Corée, Japon",
+      "biome": "orient",
       "saison": [
         "Été"
       ],
@@ -922,6 +960,7 @@
         "rose"
       ],
       "origine": "Amérique du Sud",
+      "biome": "ameriques",
       "saison": [
         "Hiver"
       ],
@@ -948,6 +987,7 @@
         "blanc"
       ],
       "origine": "Mexique",
+      "biome": "ameriques",
       "saison": [
         "Été",
         "Automne"
@@ -974,6 +1014,7 @@
         "bordeaux"
       ],
       "origine": "Chine",
+      "biome": "orient",
       "saison": [
         "Automne"
       ],
@@ -998,6 +1039,7 @@
         "blanc"
       ],
       "origine": "Bassin méditerranéen",
+      "biome": "garrigue",
       "saison": [
         "Printemps",
         "Été"
@@ -1024,6 +1066,7 @@
         "jaune"
       ],
       "origine": "Afrique du Sud",
+      "biome": "jungle",
       "saison": [
         "Printemps",
         "Été"
@@ -1050,6 +1093,7 @@
         "jaune"
       ],
       "origine": "Mexique",
+      "biome": "ameriques",
       "saison": [
         "Été",
         "Automne"
@@ -1075,6 +1119,7 @@
         "pourpre"
       ],
       "origine": "Mexique",
+      "biome": "ameriques",
       "saison": [
         "Été",
         "Automne"
@@ -1099,6 +1144,7 @@
         "jaune"
       ],
       "origine": "Bassin méditerranéen",
+      "biome": "garrigue",
       "saison": [
         "Printemps",
         "Été",
@@ -1124,6 +1170,7 @@
         "jaune"
       ],
       "origine": "Mexique, Amérique centrale",
+      "biome": "ameriques",
       "saison": [
         "Été",
         "Automne"
@@ -1149,6 +1196,7 @@
         "jaune"
       ],
       "origine": "Andes",
+      "biome": "ameriques",
       "saison": [
         "Été",
         "Automne"
@@ -1175,6 +1223,7 @@
         "rouge"
       ],
       "origine": "Amérique du Sud",
+      "biome": "ameriques",
       "saison": [
         "Été"
       ],
@@ -1199,6 +1248,7 @@
         "blanc"
       ],
       "origine": "Afrique du Sud",
+      "biome": "jungle",
       "saison": [
         "Printemps",
         "Été",
@@ -1226,6 +1276,7 @@
         "orange"
       ],
       "origine": "Régions tropicales",
+      "biome": "jungle",
       "saison": [
         "Été",
         "Automne"
@@ -1250,6 +1301,7 @@
         "violet"
       ],
       "origine": "Chili, Argentine",
+      "biome": "ameriques",
       "saison": [
         "Été",
         "Automne"
@@ -1275,6 +1327,7 @@
         "orange"
       ],
       "origine": "Brésil",
+      "biome": "ameriques",
       "saison": [
         "Printemps",
         "Été",
@@ -1301,6 +1354,7 @@
         "rose"
       ],
       "origine": "Mexique, Amérique centrale",
+      "biome": "ameriques",
       "saison": [
         "Été"
       ],
@@ -1323,6 +1377,7 @@
         "blanc"
       ],
       "origine": "Himalaya, Chine",
+      "biome": "orient",
       "saison": [
         "Été"
       ],
@@ -1346,6 +1401,7 @@
         "crème"
       ],
       "origine": "Chine, Japon",
+      "biome": "orient",
       "saison": [
         "Été"
       ],
@@ -1369,6 +1425,7 @@
         "jaune"
       ],
       "origine": "Europe, Afrique du Nord",
+      "biome": "bocage",
       "saison": [
         "Été"
       ],
@@ -1392,6 +1449,7 @@
         "jaune"
       ],
       "origine": "Bassin amazonien",
+      "biome": "ameriques",
       "saison": [
         "Été"
       ],
@@ -1417,6 +1475,7 @@
         "violet"
       ],
       "origine": "Bassin méditerranéen",
+      "biome": "garrigue",
       "saison": [
         "Printemps"
       ],
@@ -1442,6 +1501,7 @@
         "rouge"
       ],
       "origine": "Bassin méditerranéen oriental",
+      "biome": "garrigue",
       "saison": [
         "Printemps"
       ],
@@ -1464,6 +1524,7 @@
         "jaune"
       ],
       "origine": "Europe, Asie",
+      "biome": "bocage",
       "saison": [
         "Printemps",
         "Été"
@@ -1489,6 +1550,7 @@
         "blanc"
       ],
       "origine": "Europe de l'Ouest",
+      "biome": "bocage",
       "saison": [
         "Été"
       ],
@@ -1513,6 +1575,7 @@
         "rose"
       ],
       "origine": "Ouest de l'Amérique du Nord",
+      "biome": "ameriques",
       "saison": [
         "Printemps",
         "Été"
@@ -1538,6 +1601,7 @@
         "blanc"
       ],
       "origine": "Europe, Asie",
+      "biome": "cimes",
       "saison": [
         "Été"
       ],
@@ -1563,6 +1627,7 @@
         "blanc"
       ],
       "origine": "Europe",
+      "biome": "bocage",
       "saison": [
         "Printemps",
         "Été"
@@ -1587,6 +1652,7 @@
         "violet"
       ],
       "origine": "Europe, Amérique du Nord",
+      "biome": "bocage",
       "saison": [
         "Été"
       ],
@@ -1609,6 +1675,7 @@
         "bleu"
       ],
       "origine": "Alpes, Pyrénées",
+      "biome": "cimes",
       "saison": [
         "Printemps",
         "Été"
@@ -1632,6 +1699,7 @@
         "pourpre"
       ],
       "origine": "Europe, Asie",
+      "biome": "bocage",
       "saison": [
         "Été"
       ],
@@ -1655,6 +1723,7 @@
         "mauve"
       ],
       "origine": "Europe",
+      "biome": "bocage",
       "saison": [
         "Été",
         "Automne"
@@ -1678,6 +1747,7 @@
         "jaune"
       ],
       "origine": "Europe de l'Ouest",
+      "biome": "bocage",
       "saison": [
         "Hiver",
         "Printemps"
@@ -1701,6 +1771,7 @@
         "jaune"
       ],
       "origine": "Europe",
+      "biome": "bocage",
       "saison": [
         "Printemps",
         "Été"
@@ -1724,6 +1795,7 @@
         "jaune"
       ],
       "origine": "Sud-est de l'Australie",
+      "biome": "jungle",
       "saison": [
         "Hiver"
       ],
@@ -1746,6 +1818,7 @@
         "blanc"
       ],
       "origine": "Europe",
+      "biome": "bocage",
       "saison": [
         "Printemps"
       ],
@@ -1769,6 +1842,7 @@
         "blanc"
       ],
       "origine": "Europe",
+      "biome": "bocage",
       "saison": [
         "Printemps",
         "Été"
@@ -1793,6 +1867,7 @@
         "pourpre"
       ],
       "origine": "Europe, Asie",
+      "biome": "bocage",
       "saison": [
         "Printemps",
         "Été",
@@ -1818,6 +1893,7 @@
         "brun"
       ],
       "origine": "Europe, Afrique du Nord",
+      "biome": "bocage",
       "saison": [
         "Printemps",
         "Été"
@@ -1842,6 +1918,7 @@
         "brun"
       ],
       "origine": "Europe, Asie",
+      "biome": "cimes",
       "saison": [
         "Printemps"
       ],
@@ -1865,6 +1942,7 @@
         "jaune"
       ],
       "origine": "Mexique, Amérique centrale",
+      "biome": "ameriques",
       "saison": [
         "Printemps"
       ],
@@ -1889,6 +1967,7 @@
         "rose"
       ],
       "origine": "Amérique tropicale",
+      "biome": "ameriques",
       "saison": [
         "Automne",
         "Hiver"
@@ -1914,6 +1993,7 @@
         "vert"
       ],
       "origine": "Amérique du Sud",
+      "biome": "ameriques",
       "saison": [
         "Printemps",
         "Été"
@@ -1939,6 +2019,7 @@
         "blanc"
       ],
       "origine": "Colombie, Équateur",
+      "biome": "ameriques",
       "saison": [
         "Printemps",
         "Été",
@@ -1966,6 +2047,7 @@
         "jaune"
       ],
       "origine": "Amérique tropicale",
+      "biome": "ameriques",
       "saison": [
         "Été",
         "Automne"
@@ -1990,6 +2072,7 @@
         "blanc"
       ],
       "origine": "Afrique du Sud",
+      "biome": "jungle",
       "saison": [
         "Été"
       ],
@@ -2013,6 +2096,7 @@
         "jaune"
       ],
       "origine": "Afrique du Sud",
+      "biome": "jungle",
       "saison": [
         "Hiver",
         "Printemps"
@@ -2039,6 +2123,7 @@
         "violet"
       ],
       "origine": "Afrique du Sud",
+      "biome": "jungle",
       "saison": [
         "Printemps"
       ],
@@ -2064,6 +2149,7 @@
         "jaune"
       ],
       "origine": "Afrique du Sud",
+      "biome": "jungle",
       "saison": [
         "Été"
       ],
@@ -2087,6 +2173,7 @@
         "orange"
       ],
       "origine": "Est de l'Amérique du Nord",
+      "biome": "ameriques",
       "saison": [
         "Été",
         "Automne"
@@ -2111,6 +2198,7 @@
         "brun"
       ],
       "origine": "Amérique du Nord",
+      "biome": "ameriques",
       "saison": [
         "Été",
         "Automne"
@@ -2135,6 +2223,7 @@
         "jaune"
       ],
       "origine": "Europe, Asie",
+      "biome": "bocage",
       "saison": [
         "Été",
         "Automne"
@@ -2159,6 +2248,7 @@
         "rose"
       ],
       "origine": "Europe",
+      "biome": "bocage",
       "saison": [
         "Automne"
       ],
@@ -2183,6 +2273,7 @@
         "blanc"
       ],
       "origine": "Proche-Orient",
+      "biome": "garrigue",
       "saison": [
         "Automne",
         "Hiver"
@@ -2207,6 +2298,7 @@
         "rose"
       ],
       "origine": "Alpes, Europe centrale",
+      "biome": "cimes",
       "saison": [
         "Hiver"
       ],
@@ -2233,6 +2325,7 @@
         "noir"
       ],
       "origine": "Chine, Proche-Orient",
+      "biome": "garrigue",
       "saison": [
         "Été"
       ],
@@ -2256,6 +2349,7 @@
         "jaune"
       ],
       "origine": "Californie",
+      "biome": "ameriques",
       "saison": [
         "Printemps",
         "Été"
@@ -2279,6 +2373,7 @@
         "bleu"
       ],
       "origine": "Himalaya, Tibet",
+      "biome": "cimes",
       "saison": [
         "Printemps",
         "Été"
@@ -2303,6 +2398,7 @@
         "jaune"
       ],
       "origine": "Caraïbes, Amérique centrale",
+      "biome": "ameriques",
       "saison": [
         "Été"
       ],
@@ -2327,6 +2423,7 @@
         "brun"
       ],
       "origine": "Équateur, Pérou",
+      "biome": "ameriques",
       "saison": [
         "Printemps",
         "Été",
@@ -2354,6 +2451,7 @@
         "jaune"
       ],
       "origine": "Est de l'Amérique du Nord",
+      "biome": "ameriques",
       "saison": [
         "Printemps",
         "Été"
@@ -2378,6 +2476,7 @@
         "vert"
       ],
       "origine": "Andes de Bolivie et du Pérou",
+      "biome": "cimes",
       "saison": [
         "Printemps",
         "Été"
@@ -2402,6 +2501,7 @@
         "blanc"
       ],
       "origine": "Bassin méditerranéen",
+      "biome": "garrigue",
       "saison": [
         "Printemps",
         "Été"

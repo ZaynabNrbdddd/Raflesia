@@ -8,11 +8,15 @@ import { chargerFleurs, echapper } from './donnees.js';
 import { hydraterIcones, icone } from './icones.js';
 import * as progression from './progression.js';
 import { initJeu, demarrerPartie, nombreAReviser } from './jeu.js';
-import { initEncyclopedie, afficherEncyclopedie } from './encyclopedie.js';
+import { initEncyclopedie, afficherEncyclopedie, choisirPageCarnet } from './encyclopedie.js';
 import { ouvrirModale, demanderConfirmation, fermerModale } from './modale.js';
+import { initCarte, afficherCarte, rafraichirIle } from './carte.js';
+import { ILES, stadePour, placerRaffi, faireReagir, pluieDePetales } from './univers.js';
 
 let fleurs = [];
 let dernierMode = 'observation';
+let dernierBiome = null;        // île de la dernière partie (null = monde entier)
+let minuteurEvolution = null;
 
 /* ---------------------- Navigation ---------------------- */
 
@@ -27,6 +31,7 @@ function allerA(nomEcran) {
 
   // Certains écrans doivent être rafraîchis à chaque visite
   if (nomEcran === 'accueil') mettreAJourStats();
+  if (nomEcran === 'ile') rafraichirIle();
   if (nomEcran === 'encyclopedie') afficherEncyclopedie();
 }
 
@@ -53,15 +58,26 @@ function mettreAJourStats() {
   const badge = document.getElementById('badge-revision');
   badge.hidden = nb === 0;
   badge.textContent = nb;
+
+  afficherCarte();
 }
 
-/** Clic sur une carte de mode. */
-function choisirMode(mode) {
+/** Ouvre le carnet d'expédition, éventuellement sur la page d'une île. */
+function ouvrirCarnet(idIle = '') {
+  choisirPageCarnet(idIle);
+  allerA('encyclopedie');
+}
+
+/**
+ * Clic sur un mode de jeu.
+ * biome : l'île sur laquelle jouer, ou null pour le monde entier.
+ */
+function choisirMode(mode, biome = null) {
   if (mode === 'encyclopedie') {
-    allerA('encyclopedie');
+    ouvrirCarnet();
     return;
   }
-  if (mode === 'revision' && nombreAReviser() === 0) {
+  if (mode === 'revision' && nombreAReviser(biome) === 0) {
     ouvrirModale(`
       <div class="confirmation">
         <span class="confirmation__icone confirmation__icone--olive">${icone('valide')}</span>
@@ -74,16 +90,17 @@ function choisirMode(mode) {
       </div>`, 'modale__contenu--etroit')
       .querySelector('[data-lancer]').addEventListener('click', () => {
         fermerModale();
-        lancer('observation');
+        lancer('observation', biome);
       });
     return;
   }
-  lancer(mode);
+  lancer(mode, biome);
 }
 
-function lancer(mode) {
+function lancer(mode, biome = null) {
   dernierMode = mode;
-  demarrerPartie(mode);
+  dernierBiome = biome;
+  demarrerPartie(mode, biome);
 }
 
 async function reinitialiser() {
@@ -121,7 +138,7 @@ function afficherResultats(r) {
     scoreLabel.textContent = `/ ${r.total}`;
   }
 
-  document.getElementById('resultats-icone').innerHTML = icone(r.nouveauRecord || r.bonnes === r.total ? 'trophee' : 'fleur');
+  animerRaffiResultats(r);
   document.getElementById('resultats-bonnes').textContent = r.bonnes;
   document.getElementById('resultats-mauvaises').textContent = r.mauvaises;
   document.getElementById('resultats-points').textContent = `+${r.points}`;
@@ -131,6 +148,11 @@ function afficherResultats(r) {
   if (r.nouveauNiveau) {
     messages.push(`<p class="message message--niveau">${icone('pousse')}<span>Nouveau niveau atteint : <strong>${echapper(r.nouveauNiveau)}</strong></span></p>`);
   }
+  // Îles ouvertes grâce au nouveau niveau
+  ILES.filter((ile) => ile.niveauRequis > r.niveauDepart && ile.niveauRequis <= r.niveauFin)
+    .forEach((ile) => {
+      messages.push(`<p class="message message--ile">${icone('globe')}<span>Nouvelle île ouverte sur la carte : <strong>${echapper(ile.nom)}</strong></span></p>`);
+    });
   if (r.maitrisees.length) {
     const noms = r.maitrisees.map((f) => echapper(f.nom)).join(', ');
     messages.push(`<p class="message">${icone('etoile')}<span>Fleur${r.maitrisees.length > 1 ? 's' : ''} maîtrisée${r.maitrisees.length > 1 ? 's' : ''} : <strong>${noms}</strong></span></p>`);
@@ -144,7 +166,46 @@ function afficherResultats(r) {
     .map((f) => `<li><strong>${echapper(f.nom)}</strong> <em>${echapper(f.nomLatin)}</em></li>`)
     .join('');
 
+  // Bouton de retour : vers l'île si la partie s'y déroulait, sinon vers la carte
+  document.getElementById('btn-retour-texte').textContent = r.biome ? 'Retour à l\'île' : 'Carte';
+
   allerA('resultats');
+}
+
+/**
+ * Raffi sur l'écran de résultats.
+ * S'il change de stade pendant la partie, on joue la scène d'évolution :
+ * l'ancien stade tremble et brille, puis le nouveau apparaît sous une pluie de pétales.
+ */
+function animerRaffiResultats(r) {
+  const zone = document.getElementById('resultats-raffi');
+  const texte = document.getElementById('resultats-evolution');
+  const avant = stadePour(r.niveauDepart);
+  const apres = stadePour(r.niveauFin);
+
+  clearTimeout(minuteurEvolution);
+  zone.classList.remove('raffi--evolution', 'raffi--eclat');
+
+  if (avant === apres) {
+    texte.hidden = true;
+    placerRaffi(zone, apres);
+    const reussie = r.total ? r.bonnes / r.total >= 0.5 : r.bonnes >= 5;
+    faireReagir(zone, reussie ? 'joie' : 'tristesse');
+    return;
+  }
+
+  placerRaffi(zone, avant);
+  texte.hidden = false;
+  texte.textContent = 'Raffi se met à briller...';
+  zone.classList.add('raffi--evolution');
+
+  minuteurEvolution = setTimeout(() => {
+    zone.classList.remove('raffi--evolution');
+    placerRaffi(zone, apres);
+    zone.classList.add('raffi--eclat');
+    pluieDePetales(zone, 26);
+    texte.innerHTML = `Raffi a grandi ! Le voici au stade <strong>${echapper(apres.nom)}</strong>.`;
+  }, 2200);
 }
 
 /* ---------------------- Crédits ---------------------- */
@@ -177,6 +238,7 @@ async function demarrer() {
 
   initJeu(fleurs, { allerA, afficherResultats });
   initEncyclopedie(fleurs);
+  initCarte(fleurs, { allerA, choisirMode, ouvrirCarnet, nombreAReviser });
   remplirCredits();
   mettreAJourStats();
 
@@ -191,8 +253,11 @@ async function demarrer() {
   });
 
   document.getElementById('btn-rejouer').addEventListener('click', () => {
-    if (dernierMode === 'revision' && nombreAReviser() === 0) choisirMode('revision');
-    else lancer(dernierMode);
+    if (dernierMode === 'revision' && nombreAReviser(dernierBiome) === 0) choisirMode('revision', dernierBiome);
+    else lancer(dernierMode, dernierBiome);
+  });
+  document.getElementById('btn-retour-resultats').addEventListener('click', () => {
+    allerA(dernierBiome ? 'ile' : 'accueil');
   });
   document.getElementById('btn-reinitialiser').addEventListener('click', reinitialiser);
 

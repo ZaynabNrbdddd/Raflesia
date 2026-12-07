@@ -346,23 +346,15 @@ img { display: block; max-width: 100%; }
   margin: 0 auto;
 }
 
-.accueil__titre {
-  text-align: center;
-  margin: 46px auto 44px;
-  max-width: 620px;
+/* Haut de l'accueil : le titre à gauche, Raffi à droite */
+.accueil__haut {
+  display: grid;
+  grid-template-columns: 1fr minmax(300px, 380px);
+  align-items: center;
+  gap: 40px;
+  margin: 40px 0 34px;
 }
-.accueil__embleme {
-  display: inline-block;
-  width: 92px;
-  height: 92px;
-  animation: balancement 6s ease-in-out infinite;
-}
-.accueil__embleme svg { width: 100%; height: 100%; }
-
-@keyframes balancement {
-  0%, 100% { transform: rotate(-6deg); }
-  50% { transform: rotate(6deg); }
-}
+.accueil__titre { max-width: 620px; }
 
 h1 {
   font-size: clamp(3.2rem, 9vw, 6rem);
@@ -373,7 +365,7 @@ h1 {
 
 .accueil__sous-titre {
   display: inline-block;
-  margin: 10px 0 18px;
+  margin: 0 0 12px;
   padding: 4px 18px;
   font-family: var(--police-jeu);
   font-size: 1.2rem;
@@ -386,7 +378,8 @@ h1 {
 }
 
 .accueil__intro {
-  margin: 0;
+  margin: 16px 0 0;
+  max-width: 520px;
   font-size: 1.05rem;
   color: var(--olive-fonce);
 }
@@ -1055,15 +1048,473 @@ h1 {
 }
 .erreur-chargement p { margin: 6px 0 0; }
 
-/* ---------- 9. Responsive ---------- */
+/* ---------- 9. Univers : carte, îles et Raffi ---------- */
+
+/* model-viewer prend toute la taille de son conteneur */
+model-viewer.modele {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  --poster-color: transparent;
+  --progress-bar-height: 0px; /* pas de barre de chargement : l'image de secours suffit */
+}
+/* Image de secours : pendant le chargement, ou à la place de la 3D si elle est indisponible */
+.modele__affiche {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* --- Raffi et ses réactions (animations CSS déclenchées par univers.js) --- */
+.raffi { position: relative; }
+.raffi .modele {
+  transform-origin: 50% 90%;
+  animation: respiration 3.2s ease-in-out infinite;
+}
+@keyframes respiration {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.03, .97); }
+}
+
+.raffi--joie .modele { animation: rebond .8s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes rebond {
+  0% { transform: none; }
+  30% { transform: translateY(-16%) scale(.95, 1.08) rotate(-6deg); }
+  60% { transform: translateY(0) scale(1.08, .92) rotate(4deg); }
+  100% { transform: none; }
+}
+
+.raffi--tristesse .modele { animation: affaissement 1.3s ease-in-out; }
+@keyframes affaissement {
+  0%, 100% { transform: none; filter: none; }
+  25%, 70% { transform: translateY(6%) scale(1.04, .9) rotate(-8deg); filter: saturate(.45); }
+}
+
+/* Scène d'évolution : Raffi tremble et s'illumine, puis le nouveau stade surgit */
+.raffi--evolution .modele { animation: tremblement .18s linear infinite, lueur 2.2s ease-in forwards; }
+@keyframes tremblement {
+  0%, 100% { transform: none; }
+  25% { transform: translateX(-4px) rotate(-3deg); }
+  75% { transform: translateX(4px) rotate(3deg); }
+}
+@keyframes lueur {
+  from { filter: brightness(1); }
+  to { filter: brightness(2.4) drop-shadow(0 0 22px #fff); }
+}
+.raffi--eclat .modele { animation: eclat 1.1s ease-out; }
+@keyframes eclat {
+  0% { transform: scale(.6); filter: brightness(2.6) drop-shadow(0 0 30px #fff); }
+  60% { transform: scale(1.12); }
+  100% { transform: none; filter: none; }
+}
+
+/* Pétales qui tombent (créés par pluieDePetales) */
+.petale {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  animation: chute var(--duree) ease-in var(--delai) both;
+}
+.petale svg { width: 100%; height: 100%; }
+@keyframes chute {
+  from { transform: translate(0, -10px) rotate(0); opacity: 0; }
+  15% { opacity: 1; }
+  to { transform: translate(var(--derive), 200px) rotate(320deg); opacity: 0; }
+}
+
+/* Bulle de dialogue de Raffi */
+.raffi__bulle {
+  position: absolute;
+  top: -6px;
+  left: 62%;
+  z-index: 3;
+  margin: 0;
+  padding: 6px 14px;
+  font-family: var(--police-jeu);
+  white-space: nowrap;
+  background: var(--parchemin);
+  border: 2px solid var(--olive-fonce);
+  border-radius: 16px 16px 16px 4px;
+  box-shadow: 0 3px 0 var(--olive-fonce);
+  animation: bulle .35s cubic-bezier(.3, 1.6, .5, 1);
+}
+.raffi--tristesse .raffi__bulle { background: #F3D9D6; }
+@keyframes bulle {
+  from { transform: scale(.4); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* --- Accueil : Raffi --- */
+.compagnon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px 12px 8px;
+  transform: rotate(1.2deg);
+}
+.raffi--accueil { width: 150px; height: 170px; flex-shrink: 0; }
+.compagnon__texte { display: flex; flex-direction: column; gap: 2px; }
+.compagnon__label {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+.compagnon__nom {
+  font-family: var(--police-titre);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--olive-fonce);
+}
+.compagnon__nom span { display: block; font-family: var(--police-jeu); font-size: 1.1rem; color: var(--homard); }
+.compagnon__detail { font-size: .88rem; line-height: 1.35; }
+
+/* --- Accueil : la carte de l'expédition --- */
+.carte-monde { margin-bottom: 56px; }
+.carte-monde__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+  margin-bottom: 14px;
+}
+.carte-monde__entete h2 { font-size: 2rem; }
+.carte-monde__entete p { margin: 0; color: var(--olive-fonce); }
+
+/* L'océan : bleu un peu plus soutenu que le fond, semé de petites vagues dessinées */
+.carte-monde__ocean {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #96CDE8;
+  background-image:
+    radial-gradient(ellipse at 30% 25%, rgba(255, 255, 255, .5), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='80'%3E%3Cg fill='none' stroke='%23F4F3EE' stroke-width='2' stroke-linecap='round' opacity='.75'%3E%3Cpath d='M12 22 q8 -7 16 0 t16 0'/%3E%3Cpath d='M84 60 q8 -7 16 0 t16 0'/%3E%3C/g%3E%3C/svg%3E");
+  border: 2px solid var(--olive-fonce);
+  border-radius: 28px;
+  box-shadow: 0 6px 0 var(--olive-fonce);
+}
+.carte-monde__ocean::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1.5px dashed rgba(79, 83, 36, .35);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+/* Route pointillée de l'expédition, d'île en île */
+.carte-monde__route { position: absolute; inset: 0; width: 100%; height: 100%; }
+.carte-monde__route path {
+  fill: none;
+  stroke: var(--homard);
+  stroke-width: 3;
+  stroke-dasharray: 2 11;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.carte-monde__rose { position: absolute; left: 22px; bottom: 18px; width: 84px; }
+
+.carte-monde__iles { position: absolute; inset: 0; }
+
+.ile-carte {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: clamp(130px, 17%, 200px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  transform: translate(-50%, -50%);
+}
+.ile-carte__image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 10px rgba(46, 49, 23, .25));
+  /* Les îles flottent doucement, chacune avec son propre décalage */
+  animation: flotter 5s ease-in-out var(--delai) infinite;
+  transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
+}
+@keyframes flotter {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+.ile-carte:hover .ile-carte__image,
+.ile-carte:focus-visible .ile-carte__image { transform: scale(1.08); }
+
+.ile-carte__etiquette {
+  display: flex;
+  flex-direction: column;
+  margin-top: -22px;
+  padding: 4px 14px 5px;
+  line-height: 1.25;
+  text-align: center;
+  background: var(--parchemin);
+  border: 2px solid var(--olive-fonce);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--olive-fonce);
+  transform: rotate(-2deg);
+}
+.ile-carte:nth-child(even) .ile-carte__etiquette { transform: rotate(2deg); }
+.ile-carte__etiquette strong { font-family: var(--police-titre); font-size: 1rem; color: var(--olive-fonce); white-space: nowrap; }
+.ile-carte__compte {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-family: var(--police-jeu);
+  font-size: .8rem;
+  color: var(--olive);
+}
+.ile-carte__compte .icone { width: 14px; height: 14px; }
+
+/* Île fermée : grisée et immobile */
+.ile-carte--fermee .ile-carte__image {
+  filter: grayscale(1) brightness(1.15) contrast(.8) drop-shadow(0 10px 8px rgba(46, 49, 23, .15));
+  animation-play-state: paused;
+}
+.ile-carte--fermee .ile-carte__etiquette { background: #E4E4DA; }
+
+.accueil__section { margin: 0 0 30px; text-align: center; }
+.accueil__section h2 { font-size: 2rem; }
+.accueil__section p { margin: 4px 0 0; color: var(--olive-fonce); }
+
+/* --- Écran d'une île --- */
+#ecran-ile {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 30px 24px 70px;
+}
+.page__surtitre {
+  margin: 0;
+  font-family: var(--police-jeu);
+  font-size: .85rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.ile {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 34px;
+  margin-bottom: 44px;
+}
+.ile__scene {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0) 66%);
+}
+.ile__aide {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 12px;
+  font-size: .85rem;
+  white-space: nowrap;
+  color: var(--olive-fonce);
+  background: rgba(244, 243, 238, .8);
+  border-radius: 99px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ile__panneau { padding: 30px 28px; }
+.ile__description { margin: 0 0 18px; font-size: 1.05rem; }
+.ile__chiffres {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.ile__chiffres li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+  text-align: center;
+  background: #fff;
+  border: 1.5px solid var(--olive-pale);
+  border-radius: 12px;
+}
+.ile__chiffres strong { font-family: var(--police-jeu); font-size: 1.6rem; line-height: 1.1; color: var(--olive-fonce); }
+.ile__chiffres span { font-size: .8rem; color: var(--olive); }
+.jauge--ile { height: 10px; margin: 0 0 24px; }
+.ile__panneau h3 { font-size: 1.3rem; margin-bottom: 12px; }
+
+.ile__modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.bouton-mode {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  font-family: var(--police-jeu);
+  font-size: 1.05rem;
+  background: #fff;
+  border: 2px solid var(--olive-fonce);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--olive-fonce);
+  transition: transform .15s, box-shadow .15s;
+}
+.bouton-mode:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--olive-fonce); }
+.bouton-mode:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--olive-fonce); }
+.bouton-mode .icone {
+  width: 30px;
+  height: 30px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--ambre);
+}
+.bouton-mode:nth-child(2) .icone { background: var(--bleu-glace); }
+.bouton-mode:nth-child(3) .icone { background: var(--olive-pale); }
+.bouton-mode:nth-child(4) .icone { background: var(--homard); color: var(--parchemin); }
+.bouton-mode__badge {
+  position: absolute;
+  top: -11px;
+  right: -9px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  font-size: .85rem;
+  color: var(--parchemin);
+  background: var(--homard);
+  border: 2px solid var(--parchemin);
+  border-radius: 99px;
+}
+.ile__titre-fleurs { font-size: 1.6rem; margin-bottom: 18px; }
+
+/* --- Raffi pendant le jeu : sur le côté en grand écran --- */
+.raffi--jeu {
+  position: fixed;
+  left: max(16px, calc(50% - 450px - 240px));
+  bottom: 40px;
+  z-index: 5;
+  width: 210px;
+  height: 240px;
+  pointer-events: none;
+}
+
+/* --- Raffi sur l'écran de résultats --- */
+.raffi--resultats { width: 180px; height: 200px; margin: -14px auto 0; }
+.resultats__evolution {
+  margin: 0 0 8px;
+  font-family: var(--police-jeu);
+  font-size: 1.15rem;
+  color: var(--homard-fonce);
+}
+.message--ile { background: var(--bleu-glace); }
+
+/* --- Carnet d'expédition : onglets et en-tête de page --- */
+.onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.onglet {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-family: var(--police-jeu);
+  background: rgba(244, 243, 238, .6);
+  border: 2px solid var(--olive-fonce);
+  border-radius: 14px 14px 4px 4px;
+  transition: background .2s;
+}
+.onglet:hover { background: var(--parchemin); }
+.onglet small {
+  padding: 0 7px;
+  font-family: var(--police-texte);
+  font-size: .75rem;
+  color: var(--olive-fonce);
+  background: #fff;
+  border-radius: 99px;
+}
+.onglet .icone { width: 16px; height: 16px; }
+.onglet--actif,
+.onglet--actif:hover { background: var(--ambre); box-shadow: 0 3px 0 var(--olive-fonce); }
+.onglet--fermee { color: var(--olive); }
+
+.carnet__page {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+  padding: 14px 26px 14px 12px;
+  background: var(--parchemin);
+  border: 2px solid var(--olive-fonce);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 var(--olive-fonce);
+}
+.carnet__page-image { width: 130px; flex-shrink: 0; }
+.carnet__page h3 { font-size: 1.6rem; }
+.carnet__page p { margin: 4px 0 0; }
+.carnet__page-fermee { display: flex; align-items: center; gap: 6px; color: var(--homard-fonce); }
+
+.confirmation__ile { width: 150px; margin: -10px auto 6px; filter: grayscale(1) opacity(.7); }
+
+/* ---------- 10. Responsive ---------- */
+
+/* Moins de place sur les côtés : Raffi passe au-dessus de la question */
+@media (max-width: 1340px) {
+  .raffi--jeu {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 110px;
+    height: 120px;
+    margin: -18px auto 4px;
+  }
+}
 
 @media (max-width: 1100px) {
+  .ile { grid-template-columns: 1fr; }
+  .ile__scene { width: 100%; max-width: 520px; margin: 0 auto; }
   .grille-modes { grid-template-columns: repeat(6, 1fr); }
   .carte-mode { grid-column: span 2; }
   .carte-mode:nth-child(4) { grid-column: 2 / span 2; }
 }
 
 @media (max-width: 860px) {
+  .accueil__haut { grid-template-columns: 1fr; gap: 26px; text-align: center; }
+  .accueil__titre, .accueil__intro { margin-left: auto; margin-right: auto; }
+  .compagnon { max-width: 380px; margin: 0 auto; text-align: left; }
+  /* La carte devient une grille de deux colonnes */
+  .carte-monde__ocean { aspect-ratio: auto; padding: 26px 14px 22px; }
+  .carte-monde__iles { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 10px; }
+  .ile-carte { position: static; width: 100%; transform: none; }
+  .ile-carte__image { width: 80%; }
+  .carte-monde__route { display: none; }
+  .carte-monde__rose { left: auto; right: 14px; bottom: auto; top: 10px; width: 54px; opacity: .6; }
   .barre-stats { grid-template-columns: 1fr 1fr; }
   .stat:nth-child(3) { border-left: 0; }
   .stat:nth-child(n + 3) { border-top: 2px dotted var(--olive); }
@@ -1076,6 +1527,13 @@ h1 {
 }
 
 @media (max-width: 560px) {
+  .raffi--accueil { width: 110px; height: 130px; }
+  .carte-monde__entete h2, .accueil__section h2 { font-size: 1.6rem; }
+  .ile-carte__etiquette strong { font-size: .85rem; white-space: normal; }
+  .ile__panneau { padding: 24px 18px; }
+  .bouton-mode { font-size: .95rem; padding: 10px; gap: 6px; }
+  .carnet__page { flex-direction: column; text-align: center; padding: 14px 18px 18px; }
+  .raffi--jeu { width: 90px; height: 96px; margin-top: -22px; }
   #ecran-accueil { padding: 80px 16px 120px; }
   .vague { height: 70px; }
   .stat { padding: 10px 12px; gap: 8px; }
