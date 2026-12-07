@@ -124,7 +124,7 @@ puis ouvrir `http://localhost:5500`.
 
 **Photos des fleurs** : si `assets/fleurs/` est incomplet, lancer une fois depuis le dossier du projet
 `powershell -ExecutionPolicy Bypass -File outils\telecharger-images.ps1` (Windows) ou
-`bash outils/telecharger-images.sh` (macOS / Linux). Voir `IMAGES_A_AJOUTER.md`.
+`bash outils/telecharger-images.sh` (macOS / Linux).
 
 **Mise en ligne sur GitHub Pages** : tous les chemins sont relatifs, il suffit de pousser le dossier
 sur un dépôt GitHub puis d'activer Pages (Settings > Pages > branche `main`, dossier racine).
@@ -169,7 +169,6 @@ raflesia/
 │   └── telecharger-images.sh    Même script pour macOS / Linux
 ├── docs/
 │   └── DIRECTION_ARTISTIQUE.md  Note de direction artistique de l'univers
-├── IMAGES_A_AJOUTER.md     Photos restant à télécharger (supprimé une fois complet)
 ├── README.md
 └── .gitignore
 ```
